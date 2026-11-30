@@ -168,6 +168,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
     <p class="cap" style="color:#A9A294">รับคุยสัปดาห์ละ 4 บริษัท · คุยกับ กฤศ กฤศเกษมศานติ์ ผู้ก่อตั้ง Lumis Advisory</p>
     <div><a class="btn btn-gold" id="r-book" href="#" target="_blank" rel="noopener">จองคุยทาง LINE</a></div>
     <p class="cap" style="color:#A9A294">รหัสผลประเมินของคุณ <span class="ref" id="r-ref"></span></p>
+    <p class="cap" id="r-desk" style="color:#A9A294" hidden>เปิดบนคอมพิวเตอร์: กดปุ่มแล้วสแกน QR ด้วยมือถือเพื่อเพิ่มเพื่อน LINE จากนั้นพิมพ์ "ขอจองคุย" พร้อมรหัสด้านบน (เราคัดลอกข้อความไว้ให้แล้ว วางในแชทได้เลย)</p>
   </div>
   <p class="cap" id="r-mail" hidden>เราส่งผลประเมินไปที่อีเมลของคุณแล้ว ถ้าไม่เห็น ลองดูในโฟลเดอร์จดหมายขยะ</p>
   <p><button type="button" class="btn-text" id="r-restart">ทำแบบประเมินใหม่</button></p>
@@ -342,7 +343,17 @@ function renderResult(s, b, data) {
   });
   $('r-ref').textContent = data.ref;
   var msg = 'ขอจองคุยฟรี 30 นาที (เช็กระบบธุรกิจ รหัส ' + data.ref + ')';
-  $('r-book').href = 'https://line.me/R/oaMessage/' + LINE_OA + '/?' + encodeURIComponent(msg);
+  var ua = navigator.userAgent;
+  var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (mobile) {
+    // มือถือ: เปิดแชท LINE OA พร้อมข้อความที่พิมพ์ไว้ให้
+    $('r-book').href = 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_OA) + '/?' + encodeURIComponent(msg);
+  } else {
+    // คอมพิวเตอร์: ลิงก์ข้อความใช้ไม่ได้ (เด้งไปหน้าแรก LINE) จึงเปิดหน้าเพิ่มเพื่อนที่มี QR และคัดลอกข้อความให้
+    $('r-book').href = 'https://line.me/R/ti/p/' + encodeURIComponent(LINE_OA);
+    $('r-desk').hidden = false;
+    $('r-book').onclick = function () { try { navigator.clipboard.writeText(msg); } catch (e) {} };
+  }
   $('r-mail').hidden = !(data.email && ENDPOINT);
 }
 $('r-restart').addEventListener('click', function () {
