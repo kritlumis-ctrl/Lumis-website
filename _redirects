@@ -1,2 +1,5 @@
 /cfw-setup-k7q4 /claude-for-work-setup 301
 /cfw-setup-k7q4.html /claude-for-work-setup 301
+/claude-for-work-slides /claude-for-work-slides-2612/ 302
+/claude-for-work-slides/ /claude-for-work-slides-2612/ 302
+/claude-for-work-slides/* /claude-for-work-slides-2612/:splat 302
