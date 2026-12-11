@@ -171,6 +171,33 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
   @page{size:1920px 1080px;margin:0}
 }
 .card p,.card h3,.sub,li{text-wrap:pretty}
+
+/* windows mock (illustration) */
+.win{background:#fff;border:1px solid #D4D9E2;border-radius:12px;box-shadow:0 22px 50px rgba(15,23,42,.14);overflow:hidden;font-family:"Segoe UI",Prompt,sans-serif;text-align:left;width:100%}
+.wbar{height:50px;background:#F3F3F3;border-bottom:1px solid #E3E3E3;display:flex;align-items:center;justify-content:space-between;padding:0 0 0 18px;font:500 20px "Segoe UI",Prompt;color:#222}
+.wbar .ctl{display:flex;height:100%}.wbar .ctl i{width:58px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#444;font-size:18px}
+.wpath{padding:10px 18px;font:400 19px "Segoe UI",Prompt;color:#555;border-bottom:1px solid #EEE;background:#FBFBFB}
+.whead,.wrow{display:grid;grid-template-columns:1fr 190px 110px;align-items:center;padding:0 18px}
+.whead{height:40px;font:400 17px "Segoe UI",Prompt;color:#777;border-bottom:1px solid #EEE}
+.wrow{height:56px;font:400 21px "Segoe UI",Prompt;color:#222;position:relative}
+.wrow .nm{display:flex;align-items:center;gap:12px}
+.wrow .fi{width:30px;height:30px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font:700 14px Prompt;color:#fff}
+.wrow.hi{background:#E5F1FB;outline:3px solid var(--or);outline-offset:-3px;border-radius:6px}
+.badge{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--or);color:#fff;font:700 22px/40px Prompt;text-align:center;box-shadow:0 6px 14px rgba(255,107,0,.35)}
+.wstart{background:#202020;border-radius:14px;padding:22px;box-shadow:0 22px 50px rgba(15,23,42,.25);font-family:"Segoe UI",Prompt,sans-serif;color:#fff;width:100%;text-align:left}
+.wsearch{background:#2B2B2B;border:2px solid var(--or);border-radius:24px;height:54px;display:flex;align-items:center;gap:14px;padding:0 22px;font:400 23px "Segoe UI",Prompt;position:relative}
+.wbest{margin-top:18px;font:600 17px "Segoe UI",Prompt;color:#BDBDBD}
+.wres{margin-top:10px;background:#2D2D2D;border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:18px;position:relative}
+.wres .ai{width:62px;height:62px;border-radius:14px;background:#D97757;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff}
+.wres b{display:block;font:600 24px "Segoe UI",Prompt}.wres span{font:400 18px "Segoe UI",Prompt;color:#BDBDBD}
+.wres .op{margin-left:auto;background:#3A3A3A;border-radius:8px;padding:10px 20px;font:500 19px "Segoe UI",Prompt;outline:3px solid var(--or);position:relative}
+.illus{font-size:18px;color:var(--li);text-align:center;margin-top:8px}
+.macbox{display:flex;gap:18px;align-items:center;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:18px;padding:14px 18px;cursor:zoom-in}
+.macbox img{width:170px;border-radius:8px;border:1px solid #E2E8F0;flex:none}
+.macbox div{font-size:22px;line-height:1.5;color:var(--sl)}
+.macbox b{color:var(--ink)}
+.oslabel{display:inline-block;font:600 19px Prompt;letter-spacing:.04em;padding:4px 14px;border-radius:20px;background:#E0EFFF;color:#0B5CAD;margin-right:8px;vertical-align:2px}
+.oslabel.mac{background:#EEF0F3;color:#475569}
 </style>
 </head>
 <body>
@@ -198,7 +225,7 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
   <h2>ต้องเตรียมอะไรบ้าง</h2>
   <div class="sub">มี 4 อย่างนี้ครบ แล้วเริ่มขั้นที่ 1 ได้เลย</div>
   <div class="grid4 mt3 need">
-    <div class="card ctr orl"><div class="ic">💻</div><h3>คอมพิวเตอร์</h3><p>Mac หรือ Windows<br>(macOS 11 / Windows 10 ขึ้นไป)</p></div>
+    <div class="card ctr orl"><div class="ic">💻</div><h3>คอมพิวเตอร์</h3><p>Windows หรือ Mac<br>(Windows 10 / macOS 13 ขึ้นไป)</p></div>
     <div class="card ctr orl"><div class="ic">💳</div><h3>บัตร</h3><p>สำหรับสมัคร<br>แผน Pro</p></div>
     <div class="card ctr orl"><div class="ic">📄</div><h3>CV หรือ JD</h3><p>ของตัวเอง<br>ใช้ตั้งค่าในขั้นที่ 3</p></div>
     <div class="card ctr orl"><div class="ic">📊</div><h3>ไฟล์งานจริง</h3><p>1–2 ไฟล์<br>ใช้ฝึกในคลาส</p></div>
@@ -235,36 +262,70 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 
 <!-- STEP 2a -->
 <section class="slide" data-step="2" data-title="ติดตั้ง Claude Desktop (ดาวน์โหลด)">
-  <div class="sh"><div class="bn">2</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span><span class="part">· ตอนที่ 1/2</span></div><h2>ติดตั้งโปรแกรม Claude Desktop</h2></div></div>
+  <div class="sh"><div class="bn">2</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span><span class="part">· ตอนที่ 1/3</span></div><h2>ติดตั้งโปรแกรม Claude Desktop</h2></div></div>
   <div class="why"><b>ทำไม:</b> ให้ Claude ทำงานกับไฟล์ในเครื่องได้ ต้องใช้<b>โปรแกรม</b> ไม่ใช่หน้าเว็บ</div>
-  <div class="sbody wide">
+  <div class="sbody" style="grid-template-columns:700px 1fr">
     <div class="sl">
       <ol class="acts">
-        <li data-n="1">เปิด <b>claude.com/download</b><br>· <b>Mac</b> กด <span class="k">Download for macOS</span><br>· <b>Windows</b> เลื่อนลงไปที่แถว <span class="k">Windows</span></li>
+        <li data-n="1">เปิด <b>claude.com/download</b><br>เลื่อนลงไปที่หัวข้อ <span class="k">Desktop</span> → แถว <span class="k">Windows</span> → กด <span class="k">Download</span></li>
       </ol>
-      <div class="tip warn">💡 เครื่องบริษัทถามรหัส Admin = ติดตั้งเองไม่ได้ ให้ติดต่อ IT หรือใช้โน้ตบุ๊กส่วนตัว<br>ต้องเป็น macOS 11 หรือ Windows 10 ขึ้นไป</div>
+      <div class="tip">💡 เครื่องรุ่นใหม่ที่เป็นชิป ARM (เช่น Surface Copilot+) เลือกแถว <b>Windows (arm 64)</b> · ไม่แน่ใจ เลือกแถว Windows ธรรมดา</div>
+      <div class="macbox" data-zoom="assets/img/s2_1.jpg"><img src="assets/img/s2_1.jpg" alt=""><div><span class="oslabel mac">Mac</span>กดปุ่ม <b>Download for macOS</b> ด้านบนของหน้าได้เลย</div></div>
     </div>
-    <div class="shots">
-      <figure class="shot"><img src="assets/img/s2_1.jpg" style="max-height:250px" alt=""><figcaption>Mac กดปุ่มนี้</figcaption></figure>
-      <figure class="shot"><img src="assets/img/s2_2.jpg" style="max-height:280px" alt=""><figcaption>Windows เลือกแถว Windows</figcaption></figure>
-    </div>
+    <div class="shots"><figure class="shot"><img src="assets/img/s2_2.jpg" style="max-height:540px" alt=""><figcaption><span class="oslabel">Windows</span>หัวข้อ Desktop → แถว Windows → กด Download</figcaption></figure></div>
   </div>
 </section>
 
 <!-- STEP 2b -->
-<section class="slide" data-step="2" data-title="ติดตั้ง Claude Desktop (เปิดใช้)">
-  <div class="sh"><div class="bn">2</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span><span class="part">· ตอนที่ 2/2</span></div><h2>ติดตั้งโปรแกรม Claude Desktop</h2></div></div>
-  <div class="sbody" style="grid-template-columns:560px 1fr;height:740px">
+<section class="slide" data-step="2" data-title="ติดตั้ง Claude Desktop (ติดตั้ง)">
+  <div class="sh"><div class="bn">2</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span><span class="part">· ตอนที่ 2/3</span></div><h2>เปิดไฟล์ที่โหลดมา เพื่อติดตั้ง</h2></div></div>
+  <div class="sbody" style="grid-template-columns:700px 1fr;height:720px;margin-top:40px">
     <div class="sl">
       <ol class="acts">
-        <li data-n="2">เปิดไฟล์ที่โหลดมา<br>· <b>Mac</b> ลากไอคอน Claude ไปที่ <span class="k">Applications</span><br>· <b>Windows</b> ดับเบิลคลิกไฟล์ <span class="k">.exe</span></li>
-        <li data-n="3">เปิดแอป กด <span class="k">Log in</span> ด้วยบัญชีเดียวกับขั้นที่ 1 แล้วพิมพ์ <b>"สวัสดีครับ"</b></li>
+        <li data-n="2">เปิดโฟลเดอร์ <span class="k">Downloads</span> แล้ว<b>ดับเบิลคลิกไฟล์ Claude</b> ที่ลงท้ายด้วย <span class="k">.exe</span><br><span style="font-size:23px;color:var(--mu)">หรือกดที่ไฟล์ในแถบดาวน์โหลดของเบราว์เซอร์ก็ได้</span></li>
+        <li data-n="3">รอสักครู่ โปรแกรมติดตั้งเองอัตโนมัติ <b>ไม่ต้องกด Next</b> · ถ้า Windows ถาม <span class="k">Do you want to allow…</span> ให้กด <span class="k">Yes</span></li>
+      </ol>
+      <div class="tip warn">💡 เครื่องบริษัทถามรหัส Admin = ติดตั้งเองไม่ได้ ให้ติดต่อ IT หรือใช้โน้ตบุ๊กส่วนตัว · ต้องเป็น Windows 10 หรือ macOS 13 ขึ้นไป</div>
+      <div class="macbox" data-zoom="assets/img/s2_3.jpg"><img src="assets/img/s2_3.jpg" alt=""><div><span class="oslabel mac">Mac</span>เปิดไฟล์ <b>.dmg</b> แล้วลากไอคอน Claude ไปที่ <b>Applications</b></div></div>
+    </div>
+    <div class="shots" style="justify-content:flex-start">
+      <div>
+        <div class="win">
+          <div class="wbar"><span>📁 Downloads</span><span class="ctl"><i>—</i><i>▢</i><i>✕</i></span></div>
+          <div class="wpath">This PC › Downloads</div>
+          <div class="whead"><span>Name</span><span>Type</span><span>Size</span></div>
+          <div class="wrow hi"><span class="nm"><span class="fi" style="background:#D97757">✳</span>Claude Setup.exe</span><span>Application</span><span></span><span class="badge" style="right:14px;top:8px">1</span></div>
+          <div class="wrow"><span class="nm"><span class="fi" style="background:#1D6F42">X</span>ยอดขายรายเดือน.xlsx</span><span>Excel Worksheet</span><span></span></div>
+          <div class="wrow"><span class="nm"><span class="fi" style="background:#2B579A">W</span>บันทึกประชุม.docx</span><span>Word Document</span><span></span></div>
+        </div>
+        <div class="illus">ภาพประกอบ · (1) ดับเบิลคลิกไฟล์ Claude ที่เป็น Application · ชื่อไฟล์อาจต่างจากภาพเล็กน้อย</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2c -->
+<section class="slide" data-step="2" data-title="ติดตั้ง Claude Desktop (เปิดใช้)">
+  <div class="sh"><div class="bn">2</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span><span class="part">· ตอนที่ 3/3</span></div><h2>เปิด Claude แล้วล็อกอิน</h2></div></div>
+  <div class="sbody" style="grid-template-columns:700px 1fr;height:720px;margin-top:40px">
+    <div class="sl">
+      <ol class="acts">
+        <li data-n="4">กดปุ่ม <span class="k">Start</span> พิมพ์ <b>Claude</b> แล้วกด <span class="k">Open</span> (ครั้งแรกโปรแกรมมักเปิดขึ้นมาเองหลังติดตั้ง)</li>
+        <li data-n="5">กด <span class="k">Log in</span> ด้วยบัญชีเดียวกับขั้นที่ 1 แล้วพิมพ์ <b>"สวัสดีครับ"</b></li>
       </ol>
       <div class="done">✅ <b>ผ่านแล้ว:</b> Claude ตอบกลับข้อความทักทาย</div>
+      <div class="tip"><span class="oslabel mac">Mac</span>เปิด Claude จากโฟลเดอร์ Applications หรือกด Cmd + Space แล้วพิมพ์ Claude</div>
     </div>
-    <div class="shots">
-      <figure class="shot"><img src="assets/img/s2_3.jpg" style="max-height:420px" alt=""><figcaption>Mac: ลากไอคอน (1) ไปที่ Applications (2)</figcaption></figure>
-      <figure class="shot"><img src="assets/img/s2_4.jpg" style="max-height:200px" alt=""><figcaption>(1) ปุ่มเลือกโฟลเดอร์  (2) ปุ่มเลือก Model</figcaption></figure>
+    <div class="shots" style="justify-content:flex-start;gap:26px">
+      <div>
+        <div class="wstart">
+          <div class="wsearch">🔍 Claude<span class="badge" style="right:10px;top:5px">1</span></div>
+          <div class="wbest">Best match</div>
+          <div class="wres"><span class="ai">✳</span><div><b>Claude</b><span>App</span></div><span class="op">Open<span class="badge" style="right:-18px;top:-20px">2</span></span></div>
+        </div>
+        <div class="illus">ภาพประกอบ · (1) กด Start แล้วพิมพ์ Claude  (2) กด Open</div>
+      </div>
+      <figure class="shot"><img src="assets/img/s2_4.jpg" style="max-height:200px" alt=""><figcaption>หน้าแรกหลังล็อกอิน · (1) ปุ่มเลือกโฟลเดอร์  (2) ปุ่มเลือก Model</figcaption></figure>
     </div>
   </div>
 </section>
@@ -357,22 +418,23 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 
 <!-- STEP 5 -->
 <section class="slide" data-step="5" data-title="ต่อ Connector 1 ตัว">
-  <div class="sh"><div class="bn">5</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span></div><h2>ต่อ Connector 1 ตัว</h2></div></div>
-  <div class="why"><b>ทำไม:</b> ให้ Claude อ่านอีเมลและไฟล์ในไดรฟ์ได้เอง ไม่ต้อง copy-paste · เลือกตัวที่ไฟล์งานคุณอยู่จริง: <b>Gmail / Outlook / Google Drive / OneDrive</b></div>
-  <div class="sbody" style="grid-template-columns:760px 1fr">
-    <div class="sl">
+  <div class="sh"><div class="bn">5</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span></div><h2>ต่อ Connector 1 ตัว — Google Drive หรือ Gmail</h2></div></div>
+  <div class="why"><b>ทำไม:</b> ให้ Claude อ่านอีเมลและไฟล์ได้เอง ไม่ต้อง copy-paste · ใช้<b>บัญชี Google ของตัวเอง</b>ได้เลย</div>
+  <div class="sbody" style="grid-template-columns:780px 1fr">
+    <div class="sl" style="gap:14px">
       <ol class="acts">
-        <li data-n="1">กดเมนู <span class="k">Plugins</span> → <span class="k">Connectors</span> พิมพ์ชื่อบริการในช่องค้นหา แล้วกด <span class="k">Connect</span></li>
-        <li data-n="2">ล็อกอินด้วย<b>บัญชีบริษัท</b> แล้วกด <span class="k">Allow</span></li>
+        <li data-n="1">กดเมนู <span class="k">Plugins</span> → <span class="k">Connectors</span> พิมพ์ <b>Google Drive</b> (หรือ <b>Gmail</b>) ในช่องค้นหา แล้วกด <span class="k">Connect</span></li>
+        <li data-n="2">เลือก<b>บัญชี Google ของคุณ</b> แล้วกด <span class="k">Allow</span></li>
         <li data-n="3">กลับมาที่ Claude ปุ่ม Connect ข้างชื่อบริการจะหายไป</li>
       </ol>
-      <div class="done">✅ <b>ผ่านแล้ว:</b> พิมพ์ข้อความนี้ แล้ว Claude ตอบได้</div>
-      <div class="prompt sm">สรุปอีเมล 3 ฉบับล่าสุดของฉัน<button class="copy">คัดลอก</button></div>
-      <div class="tip warn">⚠️ ให้สิทธิ์เท่าที่จำเป็น · ข้อมูลที่มีตัวเลขลูกค้า เช็ก policy กับ IT ก่อน</div>
+      <div class="done">✅ <b>ผ่านแล้ว:</b> พิมพ์ข้อความตามตัวที่ต่อ แล้ว Claude ตอบได้</div>
+      <div class="prompt sm"><span style="color:#94A3B8">Drive:</span> ไฟล์ล่าสุดใน Google Drive ของฉันมีอะไรบ้าง<button class="copy">คัดลอก</button></div>
+      <div class="prompt sm"><span style="color:#94A3B8">Gmail:</span> สรุปอีเมล 3 ฉบับล่าสุดของฉัน<button class="copy">คัดลอก</button></div>
+      <div class="tip warn">💡 ไม่แนะนำ Microsoft 365 / Outlook / OneDrive ของบริษัท เพราะส่วนใหญ่ IT ล็อกไว้ ต่อไม่ได้ · ⚠️ ให้สิทธิ์เท่าที่จำเป็น</div>
     </div>
     <div class="shots" style="gap:12px">
-      <figure class="shot"><img src="assets/img/s5_1.jpg" style="max-height:140px" alt=""><figcaption>ค้นหาบริการ แล้วกด Connect</figcaption></figure>
-      <figure class="shot"><img src="assets/img/s5_2.jpg" style="max-height:180px" alt=""><figcaption>ล็อกอิน แล้วกด Allow</figcaption></figure>
+      <figure class="shot"><img src="assets/img/s5_1g.jpg" style="max-height:150px" alt=""><figcaption>(1) Plugins (2) Connectors (3) พิมพ์ Google Drive (4) Connect</figcaption></figure>
+      <figure class="shot"><img src="assets/img/s5_2.jpg" style="max-height:160px" alt=""><figcaption>เลือกบัญชี Google ของคุณ แล้วกด Allow</figcaption></figure>
       <figure class="shot"><img src="assets/img/s5_3.jpg" style="max-height:90px" alt=""><figcaption>(1) ไม่มีปุ่ม Connect = ต่อแล้ว  (2) มีปุ่ม Connect = ยังไม่ต่อ</figcaption></figure>
     </div>
   </div>
@@ -455,25 +517,23 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 <section class="slide" data-step="9" data-title="เตรียมไฟล์งานของตัวเอง">
   <div class="sh"><div class="bn">9</div><div><div class="meta"><span class="tag">⏱ 10 นาที</span><span class="tag">จำเป็น</span></div><h2>เตรียมไฟล์งานของตัวเอง</h2></div></div>
   <div class="why"><b>ทำไม:</b> ฝึกกับงานของตัวเอง จะเห็นประโยชน์ชัดกว่าไฟล์ตัวอย่างมาก</div>
-  <div class="sbody" style="grid-template-columns:780px 1fr">
+  <div class="sbody" style="grid-template-columns:820px 1fr">
     <div class="sl">
       <ol class="acts">
         <li data-n="1">สร้างโฟลเดอร์ชื่อ <span class="k">Claude Class</span></li>
-        <li data-n="2">ดาวน์โหลด<b>ไฟล์ประกอบการเรียน</b> จากลิงก์ที่ทีมงานส่งให้ แตกไฟล์ไว้ในโฟลเดอร์นี้</li>
-        <li data-n="3">คัดลอก<b>ไฟล์งานจริง 1–2 ไฟล์</b> มาไว้ด้วย เช่น Excel สรุปตัวเลข บันทึกประชุม หรือเอกสารที่อยากให้ช่วยย่อ</li>
+        <li data-n="2">คัดลอก<b>ไฟล์งานจริง 1–2 ไฟล์</b> มาไว้ในโฟลเดอร์นี้ เช่น Excel สรุปตัวเลข บันทึกประชุม หรือเอกสารที่อยากให้ช่วยย่อ</li>
       </ol>
-      <div class="done">✅ <b>ผ่านแล้ว:</b> ในโฟลเดอร์ Claude Class มีไฟล์ประกอบการเรียน และไฟล์งานที่ปลอดภัยอย่างน้อย 1 ไฟล์</div>
+      <div class="done">✅ <b>ผ่านแล้ว:</b> ในโฟลเดอร์ Claude Class มีไฟล์งานที่ปลอดภัยอย่างน้อย 1 ไฟล์</div>
     </div>
     <div class="sl" style="justify-content:center">
-      <figure class="shot"><img src="assets/img/s9_1.jpg" style="max-height:300px" alt=""><figcaption>(1) ไฟล์ประกอบการเรียน  (2) ไฟล์งานของตัวเอง</figcaption></figure>
-      <div class="banner red" style="margin-top:8px;font-size:24px;text-align:left;padding:18px 28px">⛔ ห้ามใช้ข้อมูลลับ ข้อมูลลูกค้า หรือข้อมูลส่วนบุคคล<div style="font-weight:400;font-size:21px;margin-top:6px">มีชื่อ เบอร์โทร เลขบัตร ให้ลบหรือเปลี่ยนเป็นข้อมูลสมมติก่อน · ไม่สะดวกใช้ไฟล์จริง ใช้ไฟล์ตัวอย่างในคลาสได้</div></div>
+      <div class="banner red" style="margin-top:0;font-size:30px;text-align:left;padding:30px 36px">⛔ ห้ามใช้ข้อมูลลับ<br>ข้อมูลลูกค้า หรือข้อมูลส่วนบุคคล<div style="font-weight:400;font-size:24px;margin-top:14px;line-height:1.6">มีชื่อ เบอร์โทร เลขบัตร ให้ลบหรือเปลี่ยนเป็นข้อมูลสมมติก่อน<br>ไม่สะดวกใช้ไฟล์จริง ใช้ไฟล์ตัวอย่างในคลาสได้</div></div>
     </div>
   </div>
 </section>
 
 <!-- STEP 10 -->
 <section class="slide" data-step="10" data-title="จดโจทย์สำหรับ Project">
-  <div class="sh"><div class="bn">10</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag gy">แนะนำ</span><span class="tag gy">แค่จด ยังไม่ต้องตั้งค่า</span></div><h2>จดโจทย์สำหรับ Project</h2></div></div>
+  <div class="sh"><div class="bn">10</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag gy">แนะนำ</span></div><h2>จดโจทย์สำหรับ Project</h2></div></div>
   <div class="why"><b>ทำไม:</b> ในคลาสจะสร้าง Project จากงานของคุณเอง จดไว้ก่อนจะเริ่มได้เร็ว</div>
   <div style="font-size:28px;margin-top:34px;color:var(--ink2)">เลือก<b>งาน 1 งาน</b> จากไฟล์ในขั้นที่ 9 แล้วจดคำตอบ 3 ข้อ</div>
   <div class="grid3 mt1">
@@ -536,9 +596,9 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
     ['Claude ใน Excel / PowerPoint','5 นาที',1],['ให้ Claude เปิดโฟลเดอร์ในเครื่อง','5 นาที',1],['เตรียมไฟล์งานของตัวเอง','10 นาที',1],['จดโจทย์สำหรับ Project','5 นาที',0]];
   const CHECK=[
     ['บัญชี Claude','เป็นแผน Pro ขึ้นไป',1],['Claude Desktop','เปิดได้ และเห็นปุ่ม Project or folder',2],
-    ['Instructions for Claude','วางชุดคำสั่งจาก Setup Kit แล้ว และทดสอบ 3 ข้อผ่าน',3],['Skill','ติดตั้งแล้วอย่างน้อย 1 ตัว (แนะนำ 3 ตัวที่มี ⭐)',4],
+    ['Instructions for Claude','วางชุดคำสั่งจาก Setup Kit แล้ว และทดสอบ 3 ข้อผ่าน',3],['Skill','ติดตั้งแล้วอย่างน้อย 1 ตัว',4],
     ['Connector','ต่อแล้วอย่างน้อย 1 ตัว',5],['Model','ตั้งเป็น Sonnet',6],
-    ['Claude ใน Excel','เห็น panel Claude ใน Excel',7],['โฟลเดอร์ Claude Class','มีไฟล์ประกอบการเรียน + ไฟล์งานของตัวเอง',9]];
+    ['Claude ใน Excel','เห็น panel Claude ใน Excel',7],['โฟลเดอร์ Claude Class','มีไฟล์งานของตัวเองอย่างน้อย 1 ไฟล์',9]];
   const KEY='cfw-setup-check';
   let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const firstOfStep=s=>slides.findIndex(x=>x.dataset.step==String(s));
@@ -578,12 +638,13 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 
   // copy buttons
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();
-    const t=b.parentElement.childNodes[0].textContent.trim();
+    const c=b.parentElement.cloneNode(true);c.querySelectorAll('button,span').forEach(x=>x.remove());const t=c.textContent.trim();
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()});
     b.textContent='คัดลอกแล้ว ✓';setTimeout(()=>b.textContent='คัดลอก',1600);}));
 
   // zoom
   const zoom=document.getElementById('zoom'),zi=zoom.querySelector('img');
+  document.querySelectorAll('.macbox').forEach(f=>f.addEventListener('click',e=>{e.stopPropagation();zi.src=f.dataset.zoom;zoom.classList.add('open')}));
   document.querySelectorAll('.shot').forEach(f=>f.addEventListener('click',e=>{e.stopPropagation();zi.src=f.querySelector('img').src;zoom.classList.add('open')}));
   zoom.onclick=()=>zoom.classList.remove('open');
   const help=document.getElementById('help');help.onclick=()=>help.classList.remove('open');
