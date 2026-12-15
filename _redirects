@@ -14,3 +14,6 @@
 /claude-for-work-slides /claude-for-work-slides-2701/ 302
 /claude-for-work-slides/ /claude-for-work-slides-2701/ 302
 /claude-for-work-slides/* /claude-for-work-slides-2701/:splat 302
+/claude-code-for-online-marketing-slides /claude-code-for-online-marketing-slides-2701/ 302
+/claude-code-for-online-marketing-slides/ /claude-code-for-online-marketing-slides-2701/ 302
+/claude-code-for-online-marketing-slides/* /claude-code-for-online-marketing-slides-2701/:splat 302
