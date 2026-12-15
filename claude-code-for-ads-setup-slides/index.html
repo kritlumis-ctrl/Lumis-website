@@ -197,6 +197,14 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 .macbox b{color:var(--ink)}
 .oslabel{display:inline-block;font:600 19px Prompt;letter-spacing:.04em;padding:4px 14px;border-radius:20px;background:#E0EFFF;color:#0B5CAD;margin-right:8px;vertical-align:2px}
 .oslabel.mac{background:#EEF0F3;color:#475569}
+.ccperm{background:#FAF9F5;border:1.5px solid #E5E1D8;border-radius:16px;box-shadow:0 18px 40px rgba(15,23,42,.12);padding:22px 26px;font-size:24px;color:#1F1E1D;text-align:left}
+.ccperm .cph{font-weight:600;color:#C15F3C;margin-bottom:10px}
+.ccperm .cpf{font-size:22px;color:#57534E;margin-bottom:10px}
+.ccperm .cpd{background:#EAF6EC;border-radius:8px;padding:10px 14px;font:400 22px Menlo,Prompt,monospace;color:#166534}.ccperm .cpd span{margin-right:12px;font-weight:700}
+.ccperm .cpb{display:flex;justify-content:flex-end;gap:14px;margin-top:18px}
+.ccperm .cpb span{border-radius:10px;padding:8px 22px;font-size:22px;position:relative}
+.ccperm .dec{border:1px solid #D6D3D1;color:#44403C;background:#fff}
+.ccperm .apv{background:#1F1E1D;color:#fff;outline:4px solid var(--or);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -308,7 +316,7 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 <section class="slide" data-step="4" data-title="ทดสอบ Claude Code">
   <div class="sh"><div class="bn">4</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span></div><h2>ทดสอบ: ให้ Claude Code สร้างไฟล์แรก</h2></div></div>
   <div class="why"><b>ทำไม:</b> เช็กว่า Claude Code เขียนไฟล์ลงเครื่องได้จริง ในคลาสเราจะให้มันสร้างแผนแอด ข้อความ และรูปแบบนี้</div>
-  <div class="sbody" style="grid-template-columns:1100px 1fr">
+  <div class="sbody" style="grid-template-columns:960px 1fr">
     <div class="sl">
       <ol class="acts">
         <li data-n="1">คัดลอกข้อความนี้ไปวางในช่องพิมพ์ของแท็บ Code แล้วกด Enter</li>
@@ -319,8 +327,17 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
       </ol>
       <div class="done">✅ <b>ผ่านแล้ว:</b> เปิดโฟลเดอร์ คลาสยิงแอด แล้วเจอไฟล์ ทดสอบ.md</div>
     </div>
-    <div class="sl" style="justify-content:center">
-      <div class="tip warn" style="font-size:24px">⚠️ Claude Code ถามก่อนทำทุกครั้ง อ่านก่อนกดอนุญาตเสมอ ถ้าไม่แน่ใจ กด <b>Decline</b> แล้วพิมพ์ถามว่า "จะทำอะไร"</div>
+    <div class="sl" style="justify-content:center;gap:14px">
+      <div>
+        <div class="ccperm">
+          <div class="cph">✳ Claude ขอสร้างไฟล์</div>
+          <div class="cpf">📄 คลาสยิงแอด / <b>ทดสอบ.md</b></div>
+          <div class="cpd"><span>+</span> พร้อมเรียนคลาสยิงแอดแล้ว</div>
+          <div class="cpb"><span class="dec">Decline</span><span class="apv">Approve<span class="badge" style="right:-16px;top:-18px">2</span></span></div>
+        </div>
+        <div class="illus">ภาพประกอบ · (2) กด Approve เพื่ออนุญาต · หน้าตาและชื่อปุ่มจริงอาจต่างเล็กน้อย</div>
+      </div>
+      <div class="tip warn" style="font-size:22px">⚠️ Claude Code ถามก่อนทำทุกครั้ง อ่านก่อนกดอนุญาตเสมอ ถ้าไม่แน่ใจ กด Decline แล้วพิมพ์ถามว่า "จะทำอะไร"</div>
     </div>
   </div>
 </section>
