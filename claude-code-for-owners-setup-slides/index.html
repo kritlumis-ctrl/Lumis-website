@@ -364,11 +364,11 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 </section>
 
 <!-- STEP 6 -->
-<section class="slide" data-step="6" data-title="แบบสอบถาม + เตรียมงานจริง">
-  <div class="sh"><div class="bn">6</div><div><div class="meta"><span class="tag">⏱ 15 นาที</span><span class="tag">จำเป็น</span></div><h2>ตอบแบบสอบถาม และเตรียมงานจริงใส่โฟลเดอร์ งานของฉัน</h2></div></div>
-  <div class="why"><b>ทำไม:</b> ช่วงท้ายคลาสและการบ้าน 7 วัน คุณจะให้ AI ทำงานของธุรกิจคุณเอง · ผู้สอนใช้คำตอบเตรียมตัวอย่างให้ตรงกับงานของคุณ</div>
+<section class="slide" data-step="6" data-title="เตรียมงานจริง">
+  <div class="sh"><div class="bn">6</div><div><div class="meta"><span class="tag">⏱ 15 นาที</span><span class="tag">จำเป็น</span></div><h2>เตรียมงานจริงใส่โฟลเดอร์ งานของฉัน</h2></div></div>
+  <div class="why"><b>ทำไม:</b> ช่วงท้ายคลาสและการบ้าน 7 วัน คุณจะให้ AI ทำงานของธุรกิจคุณเอง · เลือกงานไว้ก่อน ในห้องจะได้ลงมือทันที</div>
   <div class="grid3 mt1" style="gap:22px">
-    <div class="card orl"><span class="num">1</span><h3 class="mt1" style="font-size:29px">ตอบแบบสอบถาม</h3><p style="font-size:23px">ลิงก์ส่งให้ทางกลุ่ม LINE ของรุ่น · บอกงาน 3 อย่างที่ทำซ้ำบ่อยที่สุด และอยากให้ AI ทำแทน</p></div>
+    <div class="card orl"><span class="num">1</span><h3 class="mt1" style="font-size:29px">เลือกงาน 1 งาน</h3><p style="font-size:23px">งานที่ทำซ้ำบ่อยที่สุด และอยากให้ AI ทำแทน · บอกผู้สอนในแชทไว้แล้วตอนยืนยันที่นั่ง</p></div>
     <div class="card orl"><span class="num">2</span><h3 class="mt1" style="font-size:29px">ไฟล์ตัวอย่าง</h3><p style="font-size:23px">ไฟล์ของงานนั้น เช่น ยอดขาย ใบเสนอราคา รายงาน (Excel, Word, PDF) ใส่ในโฟลเดอร์ งานของฉัน</p></div>
     <div class="card orl"><span class="num">3</span><h3 class="mt1" style="font-size:29px">วิธีทำแบบเดิม</h3><p style="font-size:23px">จดสั้นๆ ว่าตอนนี้ทำงานนี้ยังไง ใช้เวลานานเท่าไร · ใช้เทียบก่อน–หลังตอนส่งการบ้าน</p></div>
   </div>
@@ -422,12 +422,12 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
   const N=slides.length; let cur=0;
   const STEPS=[
     ['สมัคร Claude แพ็กเกจ Pro','5 นาที',1],['ติดตั้ง Claude Desktop','5 นาที',1],['เปิดแท็บ Code + เลือกโฟลเดอร์','10 นาที',1],
-    ['ทดสอบ + ส่งภาพหน้าจอ','5 นาที',1],['เชื่อม Gmail + Google Drive','10 นาที',1],['แบบสอบถาม + เตรียมงานจริง','15 นาที',1]];
+    ['ทดสอบ + ส่งภาพหน้าจอ','5 นาที',1],['เชื่อม Gmail + Google Drive','10 นาที',1],['เตรียมงานจริง','15 นาที',1]];
   const CHECK=[
     ['บัญชี Claude','เป็นแพ็กเกจ Pro ขึ้นไป',1],['แท็บ Code','เปิดได้ และเลือกโฟลเดอร์ งานของฉัน แล้ว',3],
     ['ทดสอบผ่าน','มีไฟล์ ทดสอบ.md ในโฟลเดอร์',4],['ส่งภาพหน้าจอ','ส่งในกลุ่ม LINE ก่อนวันเรียน 2 วัน',4],
     ['Gmail','Claude บอกหัวข้ออีเมลล่าสุดได้',5],['Google Drive','เชื่อมแล้ว',5],
-    ['แบบสอบถาม','ตอบแล้ว (งานที่อยากให้ AI ทำแทน 3 อย่าง)',6],['ไฟล์งานจริง','อยู่ในโฟลเดอร์ งานของฉัน ไม่มีข้อมูลลับ',6]];
+    ['งานที่จะทำในห้อง','เลือกแล้ว 1 งาน และบอกผู้สอนแล้ว',6],['ไฟล์งานจริง','อยู่ในโฟลเดอร์ งานของฉัน ไม่มีข้อมูลลับ',6]];
   const KEY='aiwork-setup-check';
   let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const firstOfStep=s=>slides.findIndex(x=>x.dataset.step==String(s));
