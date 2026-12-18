@@ -250,6 +250,30 @@ body:hover #counter{opacity:.9}
 #notes b{color:var(--or2);font-weight:600;display:block;font-size:14px;letter-spacing:.1em;margin-bottom:4px}
 #hint{position:fixed;top:14px;right:18px;z-index:30;color:#64748B;font:500 14px Prompt;opacity:0;transition:opacity .3s}
 body:hover #hint{opacity:.8}
+/* ===== right control rail + page menu ===== */
+#rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:22px;background:rgba(15,23,42,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:.35;transition:opacity .3s}
+#rail.show,#rail:hover{opacity:1}
+#rail button{width:52px;height:52px;border-radius:14px;border:0;background:transparent;color:#E2E8F0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 10px Prompt;gap:3px}
+#rail button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rail button:hover{background:rgba(255,255,255,.12);color:#fff}
+#rail button.nx{background:var(--or);color:#fff}
+#rail button.nx:hover{background:#FF8A33}
+#rail .pg{font:600 13px Prompt;color:#94A3B8;padding:2px 0}
+#rail hr{width:30px;border:0;border-top:1px solid rgba(255,255,255,.12);margin:2px 0}
+@media (hover:none){#rail{opacity:.85}}
+body.overview #rail{opacity:0;pointer-events:none}
+#menu{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:90vw;background:#0F172A;color:#E2E8F0;z-index:55;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.45);border-left:1px solid #1E293B}
+#menu.open{transform:none}
+#menu .hd{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 14px;border-bottom:1px solid #1E293B}
+#menu .hd b{font-size:19px;color:#fff}
+#menu .hd button{background:none;border:1px solid #334155;color:#CBD5E1;border-radius:10px;font:500 15px Prompt;padding:4px 12px;cursor:pointer}
+#menu ul{list-style:none;overflow:auto;flex:1;padding:8px 0}
+#menu li{display:flex;gap:14px;align-items:baseline;padding:10px 22px;cursor:pointer;font-size:17px;line-height:1.4}
+#menu li:hover{background:#1E293B}
+#menu li.cur{background:rgba(255,107,0,.18);border-left:4px solid var(--or);padding-left:18px}
+#menu li .n{flex:none;width:28px;text-align:right;color:#64748B;font-weight:600}
+#menu .ft{padding:10px 22px;border-top:1px solid #1E293B;font-size:13px;color:#64748B}
+body.printing #rail,body.printing #menu{display:none!important}
 /* overview */
 body.overview #viewport{display:block;overflow:auto;padding:30px}
 body.overview #deck{transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,384px);gap:22px;justify-content:center;background:none;overflow:visible}
@@ -578,12 +602,23 @@ body.overview .slide.divider{display:flex!important}
 
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="black"></div>
-<div id="hint">กด ? ดูปุ่มลัด</div>
+<div id="rail">
+<button data-a="menu" title="เลือกหน้า (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>เลือกหน้า</button>
+<hr>
+<button data-a="prev" title="ย้อนกลับ (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>ย้อนกลับ</button>
+<div class="pg" id="railPg">1/18</div>
+<button data-a="next" class="nx" title="ถัดไป (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>ถัดไป</button>
+<hr>
+<button data-a="ov" title="ดูทุกสไลด์ (O)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>ภาพรวม</button>
+<button data-a="fs" title="เต็มจอ (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>เต็มจอ</button>
+</div>
+<nav id="menu"><div class="hd"><b>เลือกหน้าที่จะไป</b><button id="menuX">ปิด</button></div><ul id="menuList"></ul><div class="ft">M เปิด/ปิด · คลิกชื่อหน้าเพื่อไป</div></nav>
+
 <div id="notes"><b>SPEAKER NOTES</b><span></span></div>
 <div id="help"><div class="box"><h4>ปุ่มลัด</h4>
 <div><kbd>→</kbd><kbd>Space</kbd>ถัดไป · <kbd>←</kbd>ย้อนกลับ</div>
 <div><kbd>F</kbd>เต็มจอ · <kbd>O</kbd>ดูทุกสไลด์ · <kbd>N</kbd>โน้ตผู้พูด</div>
-<div><kbd>B</kbd>จอดำ · <kbd>1</kbd>–<kbd>9</kbd> + <kbd>Enter</kbd>ไปสไลด์</div>
+<div><kbd>M</kbd>เลือกหน้า · <kbd>B</kbd>จอดำ · <kbd>1</kbd>–<kbd>9</kbd> + <kbd>Enter</kbd>ไปสไลด์</div>
 <div><kbd>Esc</kbd>ปิด</div></div></div>
 
 <script>
@@ -615,7 +650,7 @@ body.overview .slide.divider{display:flex!important}
     document.getElementById('progress').style.width=((cur+1)/all.length*100)+'%';document.getElementById('counter').textContent=(cur+1)+' / '+all.length;
     all[cur].querySelectorAll('.pn').forEach(e=>e.textContent=String(cur+1).padStart(2,'0')+' / '+all.length);
     const n=all[cur].querySelector('aside.notes');document.querySelector('#notes span').textContent=n?n.textContent:'';
-    history.replaceState(null,'','#'+(cur+1));typeIn(all[cur])}
+    history.replaceState(null,'','#'+(cur+1));typeIn(all[cur]);try{markMenu()}catch(_){}}
   const steps=s=>[...s.querySelectorAll('.step')];
   function onStep(e){if(e.id==='afterPane')e.querySelectorAll('.scr').forEach(scramble)}
   function go(i,showAll){const prevSlide=all[cur];cur=Math.max(0,Math.min(all.length-1,i));
@@ -625,6 +660,19 @@ body.overview .slide.divider{display:flex!important}
   function prev(){const sh=steps(all[cur]).filter(e=>e.classList.contains('on'));if(sh.length){sh[sh.length-1].classList.remove('on');return}if(cur>0)go(cur-1,true)}
   function toggleOverview(on){const b=document.body,v=on===undefined?!b.classList.contains('overview'):on;b.classList.toggle('overview',v);
     if(v){deck.style.transform='none';all[cur].parentNode.scrollIntoView({block:'center'})}else fit()}
+  /* right rail + page menu */
+  const rail=document.getElementById('rail'),menu=document.getElementById('menu'),ml=document.getElementById('menuList');let railT;
+  const showRail=()=>{rail.classList.add('show');clearTimeout(railT);railT=setTimeout(()=>rail.classList.remove('show'),2500)};
+  document.addEventListener('mousemove',showRail);
+  function openMenu(on){menu.classList.toggle('open',on===undefined?!menu.classList.contains('open'):on);markMenu();const c=ml.querySelector('.cur');if(c&&menu.classList.contains('open'))c.scrollIntoView({block:'center'})}
+  all.forEach((s,i)=>{const li=document.createElement('li');li.dataset.i=i;li.innerHTML='<span class="n">'+(i+1)+'</span><span>'+(s.dataset.title||('สไลด์ '+(i+1)))+'</span>';
+    li.onclick=e=>{e.stopPropagation();go(i,false);openMenu(false)};ml.appendChild(li)});
+  function markMenu(){ml.querySelectorAll('li').forEach(li=>li.classList.toggle('cur',+li.dataset.i===cur));document.getElementById('railPg').textContent=(cur+1)+'/'+all.length}
+  document.getElementById('menuX').onclick=e=>{e.stopPropagation();openMenu(false)};
+  menu.addEventListener('click',e=>e.stopPropagation());
+  rail.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='next')next();else if(a==='prev')prev();else if(a==='menu')openMenu();else if(a==='ov')toggleOverview();
+    else if(a==='fs'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}showRail()});
   let buf='',bt;
   document.addEventListener('keydown',e=>{const k=e.key;
     if(/^[0-9]$/.test(k)){buf+=k;clearTimeout(bt);bt=setTimeout(()=>buf='',2000);return}
@@ -634,13 +682,14 @@ body.overview .slide.divider{display:flex!important}
     else if(k==='Home')go(0);else if(k==='End')go(all.length-1,true);
     else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
     else if(k==='o'||k==='O')toggleOverview();
+    else if(k==='m'||k==='M')openMenu();
     else if(k==='n'||k==='N')document.getElementById('notes').classList.toggle('on');
-    else if(k==='Escape'){toggleOverview(false);document.getElementById('help').style.display='none'}
+    else if(k==='Escape'){toggleOverview(false);openMenu(false);document.getElementById('help').style.display='none'}
     else if(k==='b'||k==='B'||k==='.'){const b=document.getElementById('black');b.style.display=b.style.display==='block'?'none':'block'}
     else if(k==='?'||k==='/'){const h=document.getElementById('help');h.style.display=h.style.display==='flex'?'none':'flex'}});
   document.getElementById('help').onclick=e=>e.currentTarget.style.display='none';
   document.getElementById('black').onclick=e=>e.currentTarget.style.display='none';
-  document.getElementById('viewport').addEventListener('click',e=>{if(document.body.classList.contains('overview'))return;if(e.target.closest('button,a'))return;if(getSelection().toString())return;(e.clientX>innerWidth/2?next:prev)()});
+  document.getElementById('viewport').addEventListener('click',e=>{if(document.body.classList.contains('overview'))return;if(e.target.closest('button,a,#rail,#menu'))return;if(getSelection().toString())return;(e.clientX>innerWidth/2?next:prev)()});
   let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
   addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null});
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const t=b.parentNode.querySelector('span').textContent;
