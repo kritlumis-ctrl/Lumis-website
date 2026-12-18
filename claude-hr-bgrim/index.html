@@ -271,11 +271,9 @@ body.railmini #railTab{display:flex}body.overview #railTab{display:none}
 body.overview .clipbtn{display:none}
 .clipgrp{position:absolute;top:30px;right:110px;z-index:5;display:flex;gap:12px}.clipgrp .clipbtn{position:static}
 #vid{flex-direction:column;gap:14px}#vid .vt{font:600 22px Prompt,sans-serif;color:#fff;width:92vw}#vid .vt small{font-weight:400;color:#94A3B8;font-size:16px;margin-left:12px}
-#vch{width:92vw;display:flex;flex-wrap:wrap;gap:8px}#vch button{font:400 15px Prompt,sans-serif;color:#CBD5E1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 12px;cursor:pointer;text-align:left;max-width:30vw}
-#vch button b{color:#FF8A33;font-weight:600;margin-right:8px}#vch button:hover,#vch button.on{background:rgba(255,107,0,.16);border-color:rgba(255,138,51,.7);color:#fff}
 #vid .ld{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:500 20px Prompt,sans-serif;color:#fff;display:none}#vid.loading .ld{display:block}
 #vid{position:fixed;inset:0;z-index:80;background:rgba(3,6,14,.94);display:none;align-items:center;justify-content:center}
-#vid.on{display:flex}#vid video{width:92vw;max-height:74vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#vid.on{display:flex}#vid video{width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #vid .x{position:absolute;top:18px;right:24px;font:500 18px Prompt,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 18px;cursor:pointer}
 @media (hover:none){#rail{opacity:.85}}
 body.overview #rail{opacity:0;pointer-events:none}
@@ -315,16 +313,29 @@ body.overview .slide.divider{display:flex!important}
   <div style="margin-top:96px">
     <div class="kicker an" style="--d:.2s">AI Transformation · Back Office · HR</div>
     <h1 class="an blur" style="--d:.35s;font-size:128px">ลดงานซ้ำของ HR<br><span class="grad">ด้วย Claude</span></h1>
-    <div class="sub" style="font-size:36px;margin-top:30px;color:#fff;min-height:54px"><span class="type" data-text="เดโมงานจริง 4 งาน ที่ทีม HR กลับไปใช้ได้พรุ่งนี้"></span></div>
+    <div class="sub" style="font-size:36px;margin-top:30px;color:#fff;min-height:54px"><span class="type" data-text="เดโมงานจริง 5 งาน ที่ทีม HR กลับไปใช้ได้พรุ่งนี้"></span></div>
   </div>
   <div class="an" style="--d:1.1s;position:absolute;left:110px;bottom:96px">
     <div style="font-size:22px;color:var(--tx3);letter-spacing:.12em">SHARING FOR BGRIM · 30 MIN</div>
     <div style="font-size:38px;font-weight:600;margin-top:6px">กฤศ กฤศเกษมศานติ์ <span style="font-weight:400;color:var(--tx3);font-size:28px">· Krit Kritkasemsarn</span></div>
   </div>
-  <aside class="notes">ทักทาย แนะนำตัวสั้น ๆ วันนี้ไม่ได้มาโชว์ฟีเจอร์ แต่มาให้ดูว่างานที่ทำซ้ำทุกเดือนหายไปได้ยังไง 4 งาน แล้วกลับไปลองได้พรุ่งนี้</aside>
+  <aside class="notes">ทักทาย แนะนำตัวสั้น ๆ วันนี้ไม่ได้มาโชว์ฟีเจอร์ แต่มาให้ดูว่างานที่ทำซ้ำทุกเดือนหายไปได้ยังไง 5 งาน แล้วกลับไปลองได้พรุ่งนี้</aside>
 </section>
 
 <!-- 2 HOOK -->
+<section class="slide" data-title="AI Colleague">
+  <div class="kicker an">Why AI didn't work for you</div>
+  <h2 class="an" style="--d:.1s">ปัญหาไม่ใช่ว่าคุณใช้ AI ไม่เป็น</h2>
+  <div class="sub an" style="--d:.2s">แต่เครื่องมือเดิมมันแค่ ‘คุย’ ไม่ได้ ‘ทำงาน’</div>
+  <div class="grid3 mt3">
+    <div class="card an" style="--d:.4s"><div class="tag" style="background:rgba(248,113,113,.14);color:#FCA5A5;border-color:rgba(248,113,113,.4)">✗ Google</div><h3 class="mt1">Search Engine</h3><p>หาข้อมูลได้ แต่ไม่เปิดไฟล์งานของคุณ</p></div>
+    <div class="card an" style="--d:.6s"><div class="tag" style="background:rgba(248,113,113,.14);color:#FCA5A5;border-color:rgba(248,113,113,.4)">✗ Chatbot</div><h3 class="mt1">Q&amp;A Machine</h3><p>ต้อง copy-paste ทุกครั้ง</p></div>
+    <div class="card ol an" style="--d:.8s;background:linear-gradient(160deg,rgba(255,107,0,.2),rgba(255,107,0,.05))"><div class="tag" style="background:rgba(74,222,128,.14);color:#86EFAC;border-color:rgba(74,222,128,.45)">✓ AI Colleague</div><h3 class="mt1">เพื่อนร่วมงาน</h3><p>เปิดไฟล์จริง · คิด · ส่งงานกลับ</p></div>
+  </div>
+  <div class="step mt3"><div class="banner or">หัวใจคือ — ต้องทำงานบน ‘ไฟล์จริง’ ของคุณได้ ไม่ใช่แค่ตอบคำถามในกล่องแชท</div></div>
+  <aside class="notes">หน้าจากคลาส Claude for Work: Claude ต่างจาก AI ที่เคยใช้ตรงที่เปิดไฟล์จริงได้ (Excel, Word, PowerPoint, โฟลเดอร์) แล้วส่งงานกลับเป็นไฟล์ คลิกให้แถบส้มขึ้น</aside>
+</section>
+
 <section class="slide" data-title="งานซ้ำของ HR">
   <div class="kicker th an">เริ่มจากงานของเรา</div>
   <h2 class="an" style="--d:.1s;font-size:84px">งานไหนของ HR<br><span class="or">ที่ทำซ้ำทุกเดือน?</span></h2>
@@ -375,18 +386,19 @@ body.overview .slide.divider{display:flex!important}
     <tr class="an left" style="--d:.5s"><td>คิด ร่าง ตอบจากคู่มือ</td><td class="t">Projects</td><td>คำถามสัมภาษณ์ สิทธิ์การลา</td></tr>
     <tr class="an left" style="--d:.65s"><td>งานตัวเลขในไฟล์ Excel</td><td class="t">Excel Add-in</td><td>ตรวจ OT ลา สรุป headcount</td></tr>
     <tr class="an left" style="--d:.8s"><td>เอกสารจาก template เดิม</td><td class="t">Word Add-in</td><td>หนังสือรับรอง offer letter</td></tr>
+    <tr class="an left" style="--d:.95s"><td>งานที่ต้องออกมาหน้าตาเดิมทุกครั้ง</td><td class="t">Skill</td><td>สไลด์รายงานผู้บริหารตาม CI บริษัท</td></tr>
   </table>
-  <aside class="notes">หน้านี้คือแผนที่ของเดโมทั้ง 4 งาน</aside>
+  <aside class="notes">หน้านี้คือแผนที่ของเดโมทั้ง 5 งาน</aside>
 </section>
 
 <!-- 6 DIVIDER DEMO -->
-<section class="slide divider" data-nofoot data-title="เดโม 4 งาน">
+<section class="slide divider" data-nofoot data-title="เดโม 5 งาน">
   <div class="scan"></div>
-  <div class="big an zoom">04</div>
+  <div class="big an zoom">05</div>
   <h1 class="an" style="--d:.3s">เดโมงานจริง</h1>
   <div class="sub an" style="--d:.5s;max-width:1300px">จากรับคนใหม่ ถึงงานเอกสารประจำเดือน · ข้อมูลในเดโมเป็นข้อมูลสมมติทั้งหมด</div>
   <div class="row mt3" style="max-width:1500px">
-    <span class="chip an pop" style="--d:.8s">1 · คัดใบสมัคร</span><span class="chip an pop" style="--d:.95s">2 · คำถามสัมภาษณ์</span><span class="chip an pop" style="--d:1.1s">3 · รายงานประจำเดือน</span><span class="chip an pop" style="--d:1.25s">4 · เอกสารและคำถาม</span>
+    <span class="chip an pop" style="--d:.8s">1 · คัดใบสมัคร</span><span class="chip an pop" style="--d:.95s">2 · คำถามสัมภาษณ์</span><span class="chip an pop" style="--d:1.1s">3 · รายงานประจำเดือน</span><span class="chip an pop" style="--d:1.25s">4 · เอกสารและคำถาม</span><span class="chip an pop" style="--d:1.4s">5 · สไลด์ตาม CI บริษัท</span>
   </div>
   <aside class="notes">เดโม 1 กับ 2 ต่อกันเป็นเรื่องรับคน ใช้ตำแหน่งเดียวกัน ถ้าเน็ตเปิดไม่ได้ ให้เปิดคลิปที่อัดไว้แทน</aside>
 </section>
@@ -515,6 +527,22 @@ body.overview .slide.divider{display:flex!important}
 </section>
 
 <!-- 12 DIVIDER SAFETY -->
+<section class="slide" data-title="เดโม 5 สไลด์ตาม CI บริษัท">
+  <button class="clipbtn" data-k="demo5">▶ คลิปสำรอง</button>
+  <div class="kicker an">Demo 5 · Skill</div>
+  <h2 class="an" style="--d:.1s">สร้าง Skill ครั้งเดียว <span class="or">ทุกคนทำสไลด์ตาม CI ได้เอง</span></h2>
+  <div class="row mt2" style="gap:44px;align-items:flex-start">
+    <div class="col">
+      <div class="card ol an" style="--d:.3s"><h3>Skill = คู่มือ CI ที่ Claude อ่านเองทุกครั้ง</h3><p>สี ฟอนต์ layout กราฟ และวิธีเขียนหัวสไลด์ของบริษัท เขียนไว้ครั้งเดียว ใช้ได้ทั้งองค์กร</p></div>
+      <div class="prompt an" style="--d:.6s;margin-top:26px"><b>/starbucks-th-ci</b> ทำสไลด์ PowerPoint สรุปงาน HR ประจำเดือน ธ.ค. 2569 ให้ผู้บริหาร 5 หน้า ตาม CI บริษัท: พนักงาน 112 คน เข้าใหม่ 6 ลาออก 4 · OT เกินงบ 8% · ตำแหน่งว่าง 5 ตำแหน่ง · หน้าสุดท้ายเป็นเรื่องที่ขอให้ผู้บริหารตัดสินใจ</div>
+    </div>
+    <div class="col an right" style="--d:.9s"><img src="assets/img/demo5-deck.jpg" alt="สไลด์ที่ Claude ทำตาม CI" style="width:100%;height:540px;object-fit:cover;object-position:top;background:#fff;border-radius:18px;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.45)"></div>
+  </div>
+  <div class="step mt2"><div class="banner or">ไม่ต้องจำ CI ไม่ต้องจัดหน้าเอง แค่พิมพ์ / แล้วเลือก Skill ของบริษัท</div></div>
+  <aside class="notes">ตัวอย่างนี้ใช้ Skill CI ของแบรนด์ Starbucks Thailand ที่ทำไว้ (สาธิตเท่านั้น) บริษัทสร้าง Skill ของตัวเองได้จาก brand guideline หรือไฟล์ template เดิม แจกให้ทั้งองค์กรใช้ใน Claude ได้ทันที คลิกให้แถบส้มขึ้น</aside>
+</section>
+
+<!-- DATA SAFETY -->
 <section class="slide divider" data-nofoot data-title="ความปลอดภัยของข้อมูล">
   <div class="scan"></div>
   <div class="big an zoom" style="font-size:200px">SAFE</div>
@@ -624,7 +652,7 @@ body.overview .slide.divider{display:flex!important}
 
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="black"></div>
-<div id="vid"><button class="x">ปิด ✕ (Esc)</button><div class="vt"></div><video controls playsinline preload="auto"></video><div id="vch"></div><div class="ld">กำลังโหลดคลิป…</div></div>
+<div id="vid"><button class="x">ปิด ✕ (Esc)</button><div class="vt"></div><video controls playsinline preload="auto"></video><div class="ld">กำลังโหลดคลิป…</div></div>
 <button id="railTab" title="แสดงแถบควบคุม (R)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div id="rail">
 <button data-a="menu" title="เลือกหน้า (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>เลือกหน้า</button>
@@ -703,19 +731,15 @@ body.overview .slide.divider{display:flex!important}
   rail.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
     if(a==='next')next();else if(a==='prev')prev();else if(a==='menu')openMenu();else if(a==='ov')toggleOverview();else if(a==='hide'){setMini(true);return}
     else if(a==='fs'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}showRail()});
-  const vid=document.getElementById('vid'),vv=vid.querySelector('video'),vch=document.getElementById('vch'),vt=vid.querySelector('.vt');
-  const CLIPS={"demo1": {"t": "เดโม 1 · คัดใบสมัคร 25 คน", "s": [[0, "Project เก็บ JD และ Competency ของตำแหน่งไว้แล้ว"], [1.6, "แนบใบสมัคร 25 คน (รวมเป็น zip ไฟล์เดียว)"], [3.2, "สั่งงาน: ให้คะแนนเทียบ JD แล้วสรุป Top 5 เป็น Excel"], [6.75, "Claude แตก zip อ่านใบสมัครทีละคน (ช่วงรอเร่งความเร็ว)"], [13.6, "ได้ไฟล์ Shortlist ครบ 25 คน พร้อมคะแนนและเหตุผล"], [19.45, "แผ่น Top 5 บอกเหตุผลที่ควรเรียกสัมภาษณ์"], [21.4, "บอกเกณฑ์ที่ใช้ให้คะแนนชัดเจน คนเป็นคนตัดสินใจ"]]}, "demo2": {"t": "เดโม 2 · คำถามสัมภาษณ์", "s": [[0, "Project เก็บ JD และ Competency ของตำแหน่งไว้"], [2.3, "สั่งงาน: คำถาม STAR ข้อละ 3 คำถาม พร้อมเกณฑ์ให้คะแนน 1–5 ครบทุกระดับ"], [5.85, "Claude อ่านไฟล์ใน Project แล้วร่างเอกสาร (ช่วงรอเร่งความเร็ว)"], [15.6, "ได้ใบให้คะแนนเป็นไฟล์ Word 11 หน้า สำหรับกรรมการ 3 คน"], [19.5, "ทุกข้อมีคำถามเจาะต่อ แยก S/T · A · R"], [21.45, "เกณฑ์ให้คะแนน 1–5 อธิบายพฤติกรรมทุกระดับ"]]}, "demo3": {"t": "เดโม 3 · รายงาน HR ใน Excel", "s": [[0, "เปิดไฟล์ HR Monthly แล้วเปิด Claude ใน Excel"], [5, "สั่งงาน: ตรวจข้อมูลผิดปกติ แล้วสรุป Headcount และ Turnover"], [9, "Claude อ่านทุกชีต ตรวจทีละเงื่อนไข (ช่วงรอเร่งความเร็ว)"], [17, "สร้างชีต รายการตรวจข้อมูล ให้คนตรวจต่อ"], [31.5, "สร้างชีตสรุป Headcount และ Turnover แยกแผนก"], [38, "พร้อมกราฟ ใช้ใส่รายงานได้ทันที"], [42.5, "สรุปผลในแชต พร้อมจุดที่ต้องตรวจ"]]}, "demo4a": {"t": "เดโม 4 · หนังสือรับรองใน Word", "s": [[0, "เปิด template หนังสือรับรอง บนหัวกระดาษบริษัท พร้อมลายเซ็น HR Director"], [2.6, "สั่ง Claude กรอกข้อมูลพนักงาน ใช้ฟอนต์และขนาดเดิมของเอกสาร"], [5.4, "Claude อ่านเอกสาร แล้วกรอกทีละช่อง"], [12.9, "กรอกครบทุกช่อง หัวกระดาษ ลายเซ็น และตราบริษัทอยู่ครบ"], [18.3, "สรุปสิ่งที่แก้ และบอกจุดที่ควรรู้ก่อนใช้"], [21.3, "สั่งต่อ: ใส่คำนำหน้า นางสาว"], [24.2, "แก้ให้ทันที พร้อมพิมพ์ส่งให้พนักงาน"]]}, "demo4b": {"t": "เดโม 4 · ตอบคำถามพนักงาน", "s": [[0, "Project ใส่คู่มือพนักงานไว้"], [3, "พนักงานถาม: วันพักร้อนที่เหลือ เก็บไว้ใช้ปีหน้าได้ไหม"], [8.4, "ตอบตามคู่มือ พร้อมบอกหมวดที่อ้างอิง"], [11.25, "ถามเรื่องที่คู่มือไม่มี: ลาบวชได้กี่วัน"], [17, "ไม่เดา บอกว่าคู่มือไม่ได้เขียนไว้ ให้ถาม HR"]]}},blobs={};
-  const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  const vid=document.getElementById('vid'),vv=vid.querySelector('video'),vt=vid.querySelector('.vt');
+  const CLIPS={"demo5": {"t": "เดโม 5 · สไลด์ตาม CI บริษัท ด้วย Skill", "s": []}, "demo1": {"t": "เดโม 1 · คัดใบสมัคร 25 คน", "s": [[0, "Project เก็บ JD และ Competency ของตำแหน่งไว้แล้ว"], [1.6, "แนบใบสมัคร 25 คน (รวมเป็น zip ไฟล์เดียว)"], [3.2, "สั่งงาน: ให้คะแนนเทียบ JD แล้วสรุป Top 5 เป็น Excel"], [6.75, "Claude แตก zip อ่านใบสมัครทีละคน (ช่วงรอเร่งความเร็ว)"], [13.6, "ได้ไฟล์ Shortlist ครบ 25 คน พร้อมคะแนนและเหตุผล"], [19.45, "แผ่น Top 5 บอกเหตุผลที่ควรเรียกสัมภาษณ์"], [21.4, "บอกเกณฑ์ที่ใช้ให้คะแนนชัดเจน คนเป็นคนตัดสินใจ"]]}, "demo2": {"t": "เดโม 2 · คำถามสัมภาษณ์", "s": [[0, "Project เก็บ JD และ Competency ของตำแหน่งไว้"], [2.3, "สั่งงาน: คำถาม STAR ข้อละ 3 คำถาม พร้อมเกณฑ์ให้คะแนน 1–5 ครบทุกระดับ"], [5.85, "Claude อ่านไฟล์ใน Project แล้วร่างเอกสาร (ช่วงรอเร่งความเร็ว)"], [15.6, "ได้ใบให้คะแนนเป็นไฟล์ Word 11 หน้า สำหรับกรรมการ 3 คน"], [19.5, "ทุกข้อมีคำถามเจาะต่อ แยก S/T · A · R"], [21.45, "เกณฑ์ให้คะแนน 1–5 อธิบายพฤติกรรมทุกระดับ"]]}, "demo3": {"t": "เดโม 3 · รายงาน HR ใน Excel", "s": [[0, "เปิดไฟล์ HR Monthly แล้วเปิด Claude ใน Excel"], [5, "สั่งงาน: ตรวจข้อมูลผิดปกติ แล้วสรุป Headcount และ Turnover"], [9, "Claude อ่านทุกชีต ตรวจทีละเงื่อนไข (ช่วงรอเร่งความเร็ว)"], [17, "สร้างชีต รายการตรวจข้อมูล ให้คนตรวจต่อ"], [31.5, "สร้างชีตสรุป Headcount และ Turnover แยกแผนก"], [38, "พร้อมกราฟ ใช้ใส่รายงานได้ทันที"], [42.5, "สรุปผลในแชต พร้อมจุดที่ต้องตรวจ"]]}, "demo4a": {"t": "เดโม 4 · หนังสือรับรองใน Word", "s": [[0, "เปิด template หนังสือรับรอง บนหัวกระดาษบริษัท พร้อมลายเซ็น HR Director"], [2.6, "สั่ง Claude กรอกข้อมูลพนักงาน ใช้ฟอนต์และขนาดเดิมของเอกสาร"], [5.4, "Claude อ่านเอกสาร แล้วกรอกทีละช่อง"], [12.9, "กรอกครบทุกช่อง หัวกระดาษ ลายเซ็น และตราบริษัทอยู่ครบ"], [18.3, "สรุปสิ่งที่แก้ และบอกจุดที่ควรรู้ก่อนใช้"], [21.3, "สั่งต่อ: ใส่คำนำหน้า นางสาว"], [24.2, "แก้ให้ทันที พร้อมพิมพ์ส่งให้พนักงาน"]]}, "demo4b": {"t": "เดโม 4 · ตอบคำถามพนักงาน", "s": [[0, "Project ใส่คู่มือพนักงานไว้"], [3, "พนักงานถาม: วันพักร้อนที่เหลือ เก็บไว้ใช้ปีหน้าได้ไหม"], [8.4, "ตอบตามคู่มือ พร้อมบอกหมวดที่อ้างอิง"], [11.25, "ถามเรื่องที่คู่มือไม่มี: ลาบวชได้กี่วัน"], [17, "ไม่เดา บอกว่าคู่มือไม่ได้เขียนไว้ ให้ถาม HR"]]}},blobs={};
   function closeVid(){vv.pause();vid.classList.remove('on','loading')}
   async function openClip(k){const c=CLIPS[k],url='assets/video/'+k+'.mp4';vid.classList.add('on');
-    vt.innerHTML=c.t+'<small>คลิกขั้นตอนด้านล่าง หรือลากแถบเวลา เพื่อดูวินาทีที่ต้องการ · ←/→ ข้าม 5 วินาที</small>';
-    vch.innerHTML='';c.s.forEach(([t,txt])=>{const b=document.createElement('button');b.dataset.t=t;b.innerHTML='<b>'+mmss(t)+'</b>'+txt;
-      b.onclick=e=>{e.stopPropagation();vv.currentTime=t+0.05;vv.play()};vch.appendChild(b)});
+    vt.innerHTML=c.t+'<small>ลากแถบเวลาเพื่อดูวินาทีที่ต้องการ · ←/→ ข้าม 5 วินาที</small>';
     vv.pause();vv.removeAttribute('src');vv.load();
     // โหลดทั้งไฟล์ก่อน (เว็บไม่รองรับโหลดทีละช่วง) เพื่อให้กดข้ามไปวินาทีไหนก็ได้
     if(!blobs[k]){vid.classList.add('loading');try{const r=await fetch(url);if(!r.ok)throw 0;blobs[k]=URL.createObjectURL(await r.blob())}catch(_){blobs[k]=url}vid.classList.remove('loading')}
     if(!vid.classList.contains('on'))return;vv.src=blobs[k];vv.currentTime=0;vv.play().catch(()=>{})}
-  vv.addEventListener('timeupdate',()=>{const bs=[...vch.children];let on=-1;bs.forEach((b,i)=>{if(vv.currentTime+0.01>=+b.dataset.t)on=i});bs.forEach((b,i)=>b.classList.toggle('on',i===on))});
   document.querySelectorAll('.clipbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openClip(b.dataset.k)}));
   vid.addEventListener('click',e=>{e.stopPropagation();if(e.target===vid||e.target.classList.contains('x'))closeVid()});
   document.addEventListener('keydown',e=>{if(!vid.classList.contains('on'))return;e.stopImmediatePropagation();
