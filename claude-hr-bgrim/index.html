@@ -260,6 +260,12 @@ body:hover #hint{opacity:.8}
 #rail button.nx:hover{background:#FF8A33}
 #rail .pg{font:600 13px Prompt;color:#94A3B8;padding:2px 0}
 #rail hr{width:30px;border:0;border-top:1px solid rgba(255,255,255,.12);margin:2px 0}
+.clipbtn{position:absolute;top:30px;right:110px;z-index:5;font:500 20px Prompt,sans-serif;color:#FF8A33;background:rgba(255,107,0,.08);border:1px solid rgba(255,138,51,.45);border-radius:999px;padding:8px 20px;cursor:pointer;opacity:.55;transition:opacity .2s}
+.clipbtn:hover{opacity:1}
+body.overview .clipbtn{display:none}
+#vid{position:fixed;inset:0;z-index:80;background:rgba(3,6,14,.94);display:none;align-items:center;justify-content:center}
+#vid.on{display:flex}#vid video{width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#vid .x{position:absolute;top:18px;right:24px;font:500 18px Prompt,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 18px;cursor:pointer}
 @media (hover:none){#rail{opacity:.85}}
 body.overview #rail{opacity:0;pointer-events:none}
 #menu{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:90vw;background:#0F172A;color:#E2E8F0;z-index:55;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.45);border-left:1px solid #1E293B}
@@ -376,26 +382,28 @@ body.overview .slide.divider{display:flex!important}
 
 <!-- 7 DEMO 1 -->
 <section class="slide" data-title="เดโม 1 คัดใบสมัคร">
+  <button class="clipbtn" data-v="assets/video/demo1.mp4">▶ คลิปสำรอง</button>
   <div class="demo-top"><div><div class="kicker an">Demo 1 · Claude Cowork</div><h2 class="an" style="--d:.1s">คัดใบสมัครทั้งโฟลเดอร์ เทียบ JD</h2></div>
     <div class="badge an pop" style="--d:.4s"><i>25</i>ใบสมัคร → 1 ตาราง</div></div>
   <div class="row mt2" style="gap:36px">
     <div class="mock an left" style="--d:.3s;width:470px">
       <div class="bar"><i></i><i></i><i></i><span>ใบสมัคร/</span></div>
       <div class="files">
-        <div class="file" style="--d:.2s">01 — ธนกร ศรีสุข</div><div class="file" style="--d:.5s">02 — ปวีณา ทองดี</div>
-        <div class="file" style="--d:.8s">03 — ชยพล บุญมา</div><div class="file" style="--d:1.1s">04 — กมลชนก ใจดี</div>
-        <div class="file" style="--d:1.4s">05 — อนุชา พรหมมา</div><div class="file" style="--d:1.7s">… อีก 20 ไฟล์</div>
+        <div class="file" style="--d:.2s">01 — กมลชนก สุขสวัสดิ์</div><div class="file" style="--d:.5s">02 — สุภาวดี ศรีสุข</div>
+        <div class="file" style="--d:.8s">03 — กิตติพัฒน์ แก้วมณี</div><div class="file" style="--d:1.1s">04 — นภัสสร ทองคำ</div>
+        <div class="file" style="--d:1.4s">05 — ศิริพร ศักดิ์ดี</div><div class="file" style="--d:1.7s">… อีก 20 ไฟล์</div>
       </div>
     </div>
     <div class="mock col an right" style="--d:.5s">
       <div class="bar"><i></i><i></i><i></i><span>Shortlist — Maintenance Engineer.xlsx</span></div>
       <table class="score">
         <tr><th>ผู้สมัคร</th><th>คะแนนตาม JD</th><th></th><th>ถามต่อตอนสัมภาษณ์</th></tr>
-        <tr><td>ชยพล บุญมา</td><td><div class="meter"><b style="--w:94%;--d:.9s"></b></div></td><td class="sl">4.7</td><td>เคยคุม shutdown กี่ครั้ง</td></tr>
-        <tr><td>ธนกร ศรีสุข</td><td><div class="meter"><b style="--w:86%;--d:1.05s"></b></div></td><td class="sl">4.3</td><td>ใช้ SAP PM ระดับไหน</td></tr>
-        <tr><td>กมลชนก ใจดี</td><td><div class="meter"><b style="--w:80%;--d:1.2s"></b></div></td><td class="sl">4.0</td><td>ทำงานกะได้จริงไหม</td></tr>
-        <tr><td>อนุชา พรหมมา</td><td><div class="meter"><b style="--w:62%;--d:1.35s"></b></div></td><td>3.1</td><td>ไม่มีผลสอบภาษา</td></tr>
-        <tr><td>ปวีณา ทองดี</td><td><div class="meter"><b style="--w:40%;--d:1.5s"></b></div></td><td>2.0</td><td>ประสบการณ์ไม่ตรงสายงาน</td></tr>
+
+                <tr><td>ศิริพร ศักดิ์ดี</td><td><div class="meter"><b style="--w:96%;--d:0.90s"></b></div></td><td class="sl">4.8</td><td>ตัวอย่างงาน RCA ที่เคยทำ</td></tr>
+        <tr><td>สุภาวดี วงศ์ใหญ่</td><td><div class="meter"><b style="--w:96%;--d:1.05s"></b></div></td><td class="sl">4.8</td><td>ตัวอย่างงาน RCA ที่เคยทำ</td></tr>
+        <tr><td>สุนิสา ทองดี</td><td><div class="meter"><b style="--w:94%;--d:1.20s"></b></div></td><td class="sl">4.7</td><td>เคยคุมงาน shutdown ไหม</td></tr>
+        <tr><td>กิตติพัฒน์ ทองคำ</td><td><div class="meter"><b style="--w:90%;--d:1.35s"></b></div></td><td class="sl">4.5</td><td>ทดสอบภาษาอังกฤษ</td></tr>
+        <tr><td>ปิยะนุช ทองคำ</td><td><div class="meter"><b style="--w:86%;--d:1.50s"></b></div></td><td class="sl">4.3</td><td>งานซ่อมบำรุงที่ทำจริง</td></tr>
       </table>
     </div>
   </div>
@@ -405,6 +413,7 @@ body.overview .slide.divider{display:flex!important}
 
 <!-- 8 DEMO 2 -->
 <section class="slide" data-title="เดโม 2 คำถามสัมภาษณ์">
+  <button class="clipbtn" data-v="assets/video/demo2.mp4">▶ คลิปสำรอง</button>
   <div class="demo-top"><div><div class="kicker an">Demo 2 · Claude Projects</div><h2 class="an" style="--d:.1s">ร่างคำถามสัมภาษณ์ตาม competency</h2></div>
     <div class="badge an pop" style="--d:.4s"><i>3</i>competency × 3 คำถาม</div></div>
   <div class="star mt2">
@@ -444,28 +453,30 @@ body.overview .slide.divider{display:flex!important}
 
 <!-- 10 DEMO 3 -->
 <section class="slide" data-title="เดโม 3 รายงานประจำเดือน">
+  <button class="clipbtn" data-v="assets/video/demo3.mp4">▶ คลิปสำรอง</button>
   <div class="demo-top"><div><div class="kicker an">Demo 3 · Claude in Excel</div><h2 class="an" style="--d:.1s">ตรวจข้อมูล และทำรายงานประจำเดือน</h2></div>
-    <div class="badge an pop" style="--d:.4s"><i>120</i>คน · 3 ชีต</div></div>
+    <div class="badge an pop" style="--d:.4s"><i>9</i>จุดที่ต้องตรวจ</div></div>
   <div class="row mt2" style="gap:36px">
     <div class="col an left" style="--d:.2s">
       <div class="sheetwrap"><div class="sl"></div>
       <table class="sheet">
         <tr><th>รหัส</th><th>แผนก</th><th>สัปดาห์ 1</th><th>สัปดาห์ 2</th><th>สัปดาห์ 3</th><th>สัปดาห์ 4</th></tr>
+        <tr><td>E0002</td><td>Maintenance</td><td>17</td><td>14</td><td>7</td><td>18</td></tr>
         <tr><td>E0004</td><td>Operation</td><td>4</td><td class="x" style="--d:1.3s">42</td><td>11</td><td>5</td></tr>
-        <tr><td>E0011</td><td>Maintenance</td><td>9</td><td>5</td><td class="x" style="--d:1.45s">39</td><td>1</td></tr>
-        <tr><td>E0018</td><td>HR</td><td>2</td><td>0</td><td>3</td><td>1</td></tr>
+        <tr><td>E0011</td><td>Finance</td><td>9</td><td>5</td><td class="x" style="--d:1.45s">39</td><td>1</td></tr>
         <tr><td>E0023</td><td>Operation</td><td class="x" style="--d:1.6s">44</td><td>20</td><td>9</td><td>12</td></tr>
-        <tr><td class="x" style="--d:1.75s">E0057</td><td>Maintenance</td><td>14</td><td>10</td><td>8</td><td>16</td></tr>
-        <tr><td class="x" style="--d:1.9s">E0057</td><td>Finance</td><td>2</td><td>1</td><td>0</td><td>3</td></tr>
-        <tr><td>E0089</td><td class="x" style="--d:2.05s"></td><td>6</td><td>4</td><td>7</td><td>2</td></tr>
+        <tr><td class="x" style="--d:1.75s">E0057</td><td>IT</td><td>0</td><td>0</td><td>0</td><td>11</td></tr>
+        <tr><td class="x" style="--d:1.9s">E0057</td><td>Operation</td><td>8</td><td>15</td><td>1</td><td>12</td></tr>
+        <tr><td>E0089</td><td class="x" style="--d:2.05s"></td><td>3</td><td>11</td><td>2</td><td>8</td></tr>
       </table></div>
     </div>
     <div class="an right" style="--d:.6s;width:560px;display:flex;flex-direction:column;gap:14px">
       <div class="finding">OT เกิน 36 ชม./สัปดาห์ · 4 รายการ</div>
       <div class="finding">รหัสพนักงานซ้ำ · 1 คู่</div>
       <div class="finding">ไม่มีแผนก / วันเริ่มงาน · 2 คน</div>
-      <div class="card" style="padding:22px 28px 44px"><p style="font-size:21px;color:var(--tx3)">headcount แยกแผนก</p>
-        <div class="bars"><div style="--h:100%;--d:1.2s"><span>Ops</span></div><div style="--h:82%;--d:1.3s"><span>Mtn</span></div><div style="--h:28%;--d:1.4s"><span>Fin</span></div><div style="--h:22%;--d:1.5s"><span>HR</span></div><div style="--h:20%;--d:1.6s"><span>Safety</span></div></div></div>
+      <div class="finding">วันลาซ้ำ / ไม่มีจำนวนวัน · 2 รายการ</div>
+      <div class="card" style="padding:22px 28px 44px"><p style="font-size:21px;color:var(--tx3)">headcount แยกแผนก (ทำงานอยู่ 111 คน)</p>
+        <div class="bars"><div style="--h:100%;--d:1.2s"><span>Ops 47</span></div><div style="--h:49%;--d:1.3s"><span>Mtn 23</span></div><div style="--h:34%;--d:1.4s"><span>Fin 16</span></div><div style="--h:15%;--d:1.5s"><span>HR 7</span></div><div style="--h:11%;--d:1.6s"><span>Safety 5</span></div></div></div></div>
     </div>
   </div>
   <div class="prompt mt1 step" style="font-size:25px"><span class="lb">คำสั่ง</span>ตรวจไฟล์นี้ หาพนักงานที่ OT เกิน 36 ชม./สัปดาห์ รายการซ้ำ และช่องที่ว่าง แล้วสรุป headcount กับ turnover แยกแผนกพร้อมกราฟ ในชีตใหม่</div>
@@ -474,6 +485,7 @@ body.overview .slide.divider{display:flex!important}
 
 <!-- 11 DEMO 4 -->
 <section class="slide" data-title="เดโม 4 เอกสารและคำถาม">
+  <button class="clipbtn" data-v="assets/video/demo4.mp4">▶ คลิปสำรอง</button>
   <div class="kicker an">Demo 4 · Word + Projects</div>
   <h2 class="an" style="--d:.1s">ออกเอกสาร และตอบคำถามพนักงาน</h2>
   <div class="row mt2" style="gap:44px;align-items:flex-start">
@@ -602,6 +614,7 @@ body.overview .slide.divider{display:flex!important}
 
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="black"></div>
+<div id="vid"><button class="x">ปิด ✕ (Esc)</button><video controls playsinline></video></div>
 <div id="rail">
 <button data-a="menu" title="เลือกหน้า (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>เลือกหน้า</button>
 <hr>
@@ -673,6 +686,11 @@ body.overview .slide.divider{display:flex!important}
   rail.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
     if(a==='next')next();else if(a==='prev')prev();else if(a==='menu')openMenu();else if(a==='ov')toggleOverview();
     else if(a==='fs'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}showRail()});
+  const vid=document.getElementById('vid'),vv=vid.querySelector('video');
+  function closeVid(){vv.pause();vid.classList.remove('on')}
+  document.querySelectorAll('.clipbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();vv.src=b.dataset.v;vid.classList.add('on');vv.currentTime=0;vv.play()}));
+  vid.addEventListener('click',e=>{e.stopPropagation();if(e.target===vid||e.target.classList.contains('x'))closeVid()});
+  document.addEventListener('keydown',e=>{if(!vid.classList.contains('on'))return;e.stopImmediatePropagation();if(e.key==='Escape')closeVid();else if(e.key===' '){e.preventDefault();vv.paused?vv.play():vv.pause()}},true);
   let buf='',bt;
   document.addEventListener('keydown',e=>{const k=e.key;
     if(/^[0-9]$/.test(k)){buf+=k;clearTimeout(bt);bt=setTimeout(()=>buf='',2000);return}
