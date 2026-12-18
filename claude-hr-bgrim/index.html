@@ -269,8 +269,13 @@ body.railmini #railTab{display:flex}body.overview #railTab{display:none}
 .clipbtn{position:absolute;top:30px;right:110px;z-index:5;font:500 20px Prompt,sans-serif;color:#FF8A33;background:rgba(255,107,0,.08);border:1px solid rgba(255,138,51,.45);border-radius:999px;padding:8px 20px;cursor:pointer;opacity:.55;transition:opacity .2s}
 .clipbtn:hover{opacity:1}
 body.overview .clipbtn{display:none}
+.clipgrp{position:absolute;top:30px;right:110px;z-index:5;display:flex;gap:12px}.clipgrp .clipbtn{position:static}
+#vid{flex-direction:column;gap:14px}#vid .vt{font:600 22px Prompt,sans-serif;color:#fff;width:92vw}#vid .vt small{font-weight:400;color:#94A3B8;font-size:16px;margin-left:12px}
+#vch{width:92vw;display:flex;flex-wrap:wrap;gap:8px}#vch button{font:400 15px Prompt,sans-serif;color:#CBD5E1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 12px;cursor:pointer;text-align:left;max-width:30vw}
+#vch button b{color:#FF8A33;font-weight:600;margin-right:8px}#vch button:hover,#vch button.on{background:rgba(255,107,0,.16);border-color:rgba(255,138,51,.7);color:#fff}
+#vid .ld{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:500 20px Prompt,sans-serif;color:#fff;display:none}#vid.loading .ld{display:block}
 #vid{position:fixed;inset:0;z-index:80;background:rgba(3,6,14,.94);display:none;align-items:center;justify-content:center}
-#vid.on{display:flex}#vid video{width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#vid.on{display:flex}#vid video{width:92vw;max-height:74vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #vid .x{position:absolute;top:18px;right:24px;font:500 18px Prompt,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 18px;cursor:pointer}
 @media (hover:none){#rail{opacity:.85}}
 body.overview #rail{opacity:0;pointer-events:none}
@@ -388,7 +393,7 @@ body.overview .slide.divider{display:flex!important}
 
 <!-- 7 DEMO 1 -->
 <section class="slide" data-title="เดโม 1 คัดใบสมัคร">
-  <button class="clipbtn" data-v="assets/video/demo1.mp4">▶ คลิปสำรอง</button>
+  <button class="clipbtn" data-k="demo1">▶ คลิปสำรอง</button>
   <div class="demo-top"><div><div class="kicker an">Demo 1 · Claude Cowork</div><h2 class="an" style="--d:.1s">คัดใบสมัครทั้งโฟลเดอร์ เทียบ JD</h2></div>
     <div class="badge an pop" style="--d:.4s"><i>25</i>ใบสมัคร → 1 ตาราง</div></div>
   <div class="row mt2" style="gap:36px">
@@ -419,7 +424,7 @@ body.overview .slide.divider{display:flex!important}
 
 <!-- 8 DEMO 2 -->
 <section class="slide" data-title="เดโม 2 คำถามสัมภาษณ์">
-  <button class="clipbtn" data-v="assets/video/demo2.mp4">▶ คลิปสำรอง</button>
+  <button class="clipbtn" data-k="demo2">▶ คลิปสำรอง</button>
   <div class="demo-top"><div><div class="kicker an">Demo 2 · Claude Projects</div><h2 class="an" style="--d:.1s">ร่างคำถามสัมภาษณ์ตาม competency</h2></div>
     <div class="badge an pop" style="--d:.4s"><i>3</i>competency × 3 คำถาม</div></div>
   <div class="star mt2">
@@ -435,7 +440,7 @@ body.overview .slide.divider{display:flex!important}
     <div class="arr an" style="--d:1.2s"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
     <div class="card ol an" style="--d:1.3s"><span class="tag gr">ได้</span><h3 class="mt1">ใบให้คะแนนกรรมการ</h3><p>เกณฑ์ 1–5 ให้กรรมการทุกคนวัดแบบเดียวกัน</p></div>
   </div>
-  <div class="prompt mt1 step"><span class="lb">คำสั่ง</span>ร่างคำถามสัมภาษณ์ตาม competency 3 ตัวนี้ ข้อละ 3 คำถามแบบ STAR พร้อมคำถามเจาะต่อ และเกณฑ์ให้คะแนน 1–5 ทำเป็นใบให้คะแนนสำหรับกรรมการ 3 คน</div>
+  <div class="prompt mt1 step"><span class="lb">คำสั่ง</span>ร่างคำถามสัมภาษณ์ตาม competency 3 ตัวนี้ ข้อละ 3 คำถามแบบ STAR พร้อมคำถามเจาะต่อ และเกณฑ์ให้คะแนน 1–5 ที่อธิบายพฤติกรรมครบทุกระดับ ทำเป็นใบให้คะแนนสำหรับกรรมการ 3 คน เป็นไฟล์ Word</div>
   <aside class="notes">ใช้ตำแหน่งเดียวกับเดโม 1 ต่อกันเป็นเรื่องรับคน ช่วงท้ายพิมพ์เปลี่ยนเป็นตำแหน่ง HR Officer ให้เห็นว่าได้ชุดใหม่ในไม่กี่วินาที</aside>
 </section>
 
@@ -459,7 +464,7 @@ body.overview .slide.divider{display:flex!important}
 
 <!-- 10 DEMO 3 -->
 <section class="slide" data-title="เดโม 3 รายงานประจำเดือน">
-  <button class="clipbtn" data-v="assets/video/demo3.mp4">▶ คลิปสำรอง</button>
+  <button class="clipbtn" data-k="demo3">▶ คลิปสำรอง</button>
   <div class="demo-top"><div><div class="kicker an">Demo 3 · Claude in Excel</div><h2 class="an" style="--d:.1s">ตรวจข้อมูล และทำรายงานประจำเดือน</h2></div>
     <div class="badge an pop" style="--d:.4s"><i>9</i>จุดที่ต้องตรวจ</div></div>
   <div class="row mt2" style="gap:36px">
@@ -490,14 +495,14 @@ body.overview .slide.divider{display:flex!important}
 
 <!-- 11 DEMO 4 -->
 <section class="slide" data-title="เดโม 4 เอกสารและคำถาม">
-  <button class="clipbtn" data-v="assets/video/demo4.mp4">▶ คลิปสำรอง</button>
+  <div class="clipgrp"><button class="clipbtn" data-k="demo4a">▶ คลิป: หนังสือรับรอง (Word)</button><button class="clipbtn" data-k="demo4b">▶ คลิป: ถามคู่มือพนักงาน</button></div>
   <div class="kicker an">Demo 4 · Word + Projects</div>
   <h2 class="an" style="--d:.1s">ออกเอกสาร และตอบคำถามพนักงาน</h2>
   <div class="row mt2" style="gap:44px;align-items:flex-start">
     <div class="docmock an left" style="--d:.3s;width:800px">
       <h4>หนังสือรับรองการทำงาน</h4>
       หนังสือฉบับนี้ให้ไว้เพื่อรับรองว่า <span class="f" style="--d:.9s">นางสาวพิมพ์ชนก ทองดี</span> รหัสพนักงาน <span class="f" style="--d:1.05s">E0042</span> ตำแหน่ง <span class="f" style="--d:1.2s">HR Officer</span> เริ่มงานวันที่ <span class="f" style="--d:1.35s">1 มิถุนายน 2565</span> จนถึงปัจจุบัน ได้รับเงินเดือน <span class="f" style="--d:1.5s">32,000</span> บาท ออกให้เพื่อใช้ประกอบ <span class="f" style="--d:1.65s">การขอสินเชื่อบ้าน</span>
-      <div style="margin-top:14px;font-size:17px;color:#64748B">Claude ใน Word กรอกจาก template เดิมของบริษัท</div>
+      <div style="margin-top:14px;font-size:17px;color:#64748B">Claude ใน Word กรอกบนหัวกระดาษบริษัท ลายเซ็น HR Director และตราบริษัทอยู่ครบ</div>
     </div>
     <div class="col chat">
       <div class="msg u an right" style="--d:.6s">วันพักร้อนที่เหลือปีนี้ เก็บไว้ใช้ปีหน้าได้ไหม</div>
@@ -595,7 +600,7 @@ body.overview .slide.divider{display:flex!important}
   <h2 class="an" style="--d:.1s">5 คำสั่งที่ HR ใช้ได้ทันที</h2>
   <div class="pl mt2">
     <div class="it an left" style="--d:.25s"><b>คัดใบสมัคร</b><span>ให้คะแนนใบสมัครเหล่านี้ตาม JD ทีละข้อ พร้อมเหตุผล เรียงจากคะแนนสูงสุด</span><button class="copy">คัดลอก</button></div>
-    <div class="it an left" style="--d:.38s"><b>คำถามสัมภาษณ์</b><span>ร่างคำถาม STAR ตาม competency นี้ ข้อละ 3 คำถาม พร้อมเกณฑ์ให้คะแนน 1–5</span><button class="copy">คัดลอก</button></div>
+    <div class="it an left" style="--d:.38s"><b>คำถามสัมภาษณ์</b><span>ร่างคำถาม STAR ตาม competency นี้ ข้อละ 3 คำถาม พร้อมเกณฑ์ให้คะแนน 1–5 ที่อธิบายพฤติกรรมครบทุกระดับ</span><button class="copy">คัดลอก</button></div>
     <div class="it an left" style="--d:.51s"><b>ตรวจข้อมูล</b><span>หารายการซ้ำ ช่องว่าง และค่าที่ผิดปกติในชีตนี้ แล้วทำรายการให้ตรวจ</span><button class="copy">คัดลอก</button></div>
     <div class="it an left" style="--d:.64s"><b>เอกสาร</b><span>ร่างหนังสือนี้ตาม template ที่แนบ ใส่ข้อมูลจากตารางนี้</span><button class="copy">คัดลอก</button></div>
     <div class="it an left" style="--d:.77s"><b>ประกาศ</b><span>เขียนประกาศเรื่องนี้ให้พนักงานอ่านง่าย ไม่เกิน 5 บรรทัด</span><button class="copy">คัดลอก</button></div>
@@ -619,7 +624,7 @@ body.overview .slide.divider{display:flex!important}
 
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="black"></div>
-<div id="vid"><button class="x">ปิด ✕ (Esc)</button><video controls playsinline></video></div>
+<div id="vid"><button class="x">ปิด ✕ (Esc)</button><div class="vt"></div><video controls playsinline preload="auto"></video><div id="vch"></div><div class="ld">กำลังโหลดคลิป…</div></div>
 <button id="railTab" title="แสดงแถบควบคุม (R)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div id="rail">
 <button data-a="menu" title="เลือกหน้า (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>เลือกหน้า</button>
@@ -698,11 +703,25 @@ body.overview .slide.divider{display:flex!important}
   rail.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
     if(a==='next')next();else if(a==='prev')prev();else if(a==='menu')openMenu();else if(a==='ov')toggleOverview();else if(a==='hide'){setMini(true);return}
     else if(a==='fs'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}showRail()});
-  const vid=document.getElementById('vid'),vv=vid.querySelector('video');
-  function closeVid(){vv.pause();vid.classList.remove('on')}
-  document.querySelectorAll('.clipbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();vv.src=b.dataset.v;vid.classList.add('on');vv.currentTime=0;vv.play()}));
+  const vid=document.getElementById('vid'),vv=vid.querySelector('video'),vch=document.getElementById('vch'),vt=vid.querySelector('.vt');
+  const CLIPS={"demo1": {"t": "เดโม 1 · คัดใบสมัคร 25 คน", "s": [[0, "Project เก็บ JD และ Competency ของตำแหน่งไว้แล้ว"], [1.6, "แนบใบสมัคร 25 คน (รวมเป็น zip ไฟล์เดียว)"], [3.2, "สั่งงาน: ให้คะแนนเทียบ JD แล้วสรุป Top 5 เป็น Excel"], [6.75, "Claude แตก zip อ่านใบสมัครทีละคน (ช่วงรอเร่งความเร็ว)"], [13.6, "ได้ไฟล์ Shortlist ครบ 25 คน พร้อมคะแนนและเหตุผล"], [19.45, "แผ่น Top 5 บอกเหตุผลที่ควรเรียกสัมภาษณ์"], [21.4, "บอกเกณฑ์ที่ใช้ให้คะแนนชัดเจน คนเป็นคนตัดสินใจ"]]}, "demo2": {"t": "เดโม 2 · คำถามสัมภาษณ์", "s": [[0, "Project เก็บ JD และ Competency ของตำแหน่งไว้"], [2.3, "สั่งงาน: คำถาม STAR ข้อละ 3 คำถาม พร้อมเกณฑ์ให้คะแนน 1–5 ครบทุกระดับ"], [5.85, "Claude อ่านไฟล์ใน Project แล้วร่างเอกสาร (ช่วงรอเร่งความเร็ว)"], [15.6, "ได้ใบให้คะแนนเป็นไฟล์ Word 11 หน้า สำหรับกรรมการ 3 คน"], [19.5, "ทุกข้อมีคำถามเจาะต่อ แยก S/T · A · R"], [21.45, "เกณฑ์ให้คะแนน 1–5 อธิบายพฤติกรรมทุกระดับ"]]}, "demo3": {"t": "เดโม 3 · รายงาน HR ใน Excel", "s": [[0, "เปิดไฟล์ HR Monthly แล้วเปิด Claude ใน Excel"], [5, "สั่งงาน: ตรวจข้อมูลผิดปกติ แล้วสรุป Headcount และ Turnover"], [9, "Claude อ่านทุกชีต ตรวจทีละเงื่อนไข (ช่วงรอเร่งความเร็ว)"], [17, "สร้างชีต รายการตรวจข้อมูล ให้คนตรวจต่อ"], [31.5, "สร้างชีตสรุป Headcount และ Turnover แยกแผนก"], [38, "พร้อมกราฟ ใช้ใส่รายงานได้ทันที"], [42.5, "สรุปผลในแชต พร้อมจุดที่ต้องตรวจ"]]}, "demo4a": {"t": "เดโม 4 · หนังสือรับรองใน Word", "s": [[0, "เปิด template หนังสือรับรอง บนหัวกระดาษบริษัท พร้อมลายเซ็น HR Director"], [2.6, "สั่ง Claude กรอกข้อมูลพนักงาน ใช้ฟอนต์และขนาดเดิมของเอกสาร"], [5.4, "Claude อ่านเอกสาร แล้วกรอกทีละช่อง"], [12.9, "กรอกครบทุกช่อง หัวกระดาษ ลายเซ็น และตราบริษัทอยู่ครบ"], [18.3, "สรุปสิ่งที่แก้ และบอกจุดที่ควรรู้ก่อนใช้"], [21.3, "สั่งต่อ: ใส่คำนำหน้า นางสาว"], [24.2, "แก้ให้ทันที พร้อมพิมพ์ส่งให้พนักงาน"]]}, "demo4b": {"t": "เดโม 4 · ตอบคำถามพนักงาน", "s": [[0, "Project ใส่คู่มือพนักงานไว้"], [3, "พนักงานถาม: วันพักร้อนที่เหลือ เก็บไว้ใช้ปีหน้าได้ไหม"], [8.4, "ตอบตามคู่มือ พร้อมบอกหมวดที่อ้างอิง"], [11.25, "ถามเรื่องที่คู่มือไม่มี: ลาบวชได้กี่วัน"], [17, "ไม่เดา บอกว่าคู่มือไม่ได้เขียนไว้ ให้ถาม HR"]]}},blobs={};
+  const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  function closeVid(){vv.pause();vid.classList.remove('on','loading')}
+  async function openClip(k){const c=CLIPS[k],url='assets/video/'+k+'.mp4';vid.classList.add('on');
+    vt.innerHTML=c.t+'<small>คลิกขั้นตอนด้านล่าง หรือลากแถบเวลา เพื่อดูวินาทีที่ต้องการ · ←/→ ข้าม 5 วินาที</small>';
+    vch.innerHTML='';c.s.forEach(([t,txt])=>{const b=document.createElement('button');b.dataset.t=t;b.innerHTML='<b>'+mmss(t)+'</b>'+txt;
+      b.onclick=e=>{e.stopPropagation();vv.currentTime=t+0.05;vv.play()};vch.appendChild(b)});
+    vv.pause();vv.removeAttribute('src');vv.load();
+    // โหลดทั้งไฟล์ก่อน (เว็บไม่รองรับโหลดทีละช่วง) เพื่อให้กดข้ามไปวินาทีไหนก็ได้
+    if(!blobs[k]){vid.classList.add('loading');try{const r=await fetch(url);if(!r.ok)throw 0;blobs[k]=URL.createObjectURL(await r.blob())}catch(_){blobs[k]=url}vid.classList.remove('loading')}
+    if(!vid.classList.contains('on'))return;vv.src=blobs[k];vv.currentTime=0;vv.play().catch(()=>{})}
+  vv.addEventListener('timeupdate',()=>{const bs=[...vch.children];let on=-1;bs.forEach((b,i)=>{if(vv.currentTime+0.01>=+b.dataset.t)on=i});bs.forEach((b,i)=>b.classList.toggle('on',i===on))});
+  document.querySelectorAll('.clipbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openClip(b.dataset.k)}));
   vid.addEventListener('click',e=>{e.stopPropagation();if(e.target===vid||e.target.classList.contains('x'))closeVid()});
-  document.addEventListener('keydown',e=>{if(!vid.classList.contains('on'))return;e.stopImmediatePropagation();if(e.key==='Escape')closeVid();else if(e.key===' '){e.preventDefault();vv.paused?vv.play():vv.pause()}},true);
+  document.addEventListener('keydown',e=>{if(!vid.classList.contains('on'))return;e.stopImmediatePropagation();
+    if(e.key==='Escape')closeVid();else if(e.key===' '){e.preventDefault();vv.paused?vv.play():vv.pause()}
+    else if(e.key==='ArrowRight'){e.preventDefault();vv.currentTime=Math.min(vv.duration||0,vv.currentTime+5)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();vv.currentTime=Math.max(0,vv.currentTime-5)}},true);
   let buf='',bt;
   document.addEventListener('keydown',e=>{const k=e.key;
     if(/^[0-9]$/.test(k)){buf+=k;clearTimeout(bt);bt=setTimeout(()=>buf='',2000);return}
