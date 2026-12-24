@@ -197,6 +197,7 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 .macbox b{color:var(--ink)}
 .oslabel{display:inline-block;font:600 19px Prompt;letter-spacing:.04em;padding:4px 14px;border-radius:20px;background:#E0EFFF;color:#0B5CAD;margin-right:8px;vertical-align:2px}
 .oslabel.mac{background:#EEF0F3;color:#475569}
+.dl{display:inline-block;margin-top:10px;background:var(--or);color:#fff;font:600 20px/1 Prompt;padding:10px 18px;border-radius:30px;text-decoration:none}.dl:hover{filter:brightness(1.08)}
 .ccperm{background:#FAF9F5;border:1.5px solid #E5E1D8;border-radius:16px;box-shadow:0 18px 40px rgba(15,23,42,.12);padding:22px 26px;font-size:24px;color:#1F1E1D;text-align:left}
 .ccperm .cph{font-weight:600;color:#C15F3C;margin-bottom:10px}
 .ccperm .cpf{font-size:22px;color:#57534E;margin-bottom:10px}
@@ -241,9 +242,9 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 </section>
 
 <!-- 3 · ROADMAP -->
-<section class="slide" data-title="8 ขั้น ทำตามลำดับ">
+<section class="slide" data-title="9 ขั้น ทำตามลำดับ">
   <div class="kicker">Roadmap</div>
-  <h2>8 ขั้น ทำตามลำดับ</h2>
+  <h2>9 ขั้น ทำตามลำดับ</h2>
   <div class="sub" style="font-size:26px">กดที่ขั้นไหนก็ได้ เพื่อข้ามไปหน้านั้น · ขั้นที่ติ๊กในหน้าเช็กลิสต์แล้วจะขึ้นสีเขียว</div>
   <div class="tiles" id="tiles"></div>
   <div class="banner" style="font-size:24px;margin-top:34px"><span class="or">ไม่ต้องเขียนโค้ดเป็น</span> · Claude Code คือ Claude ที่ทำงานกับไฟล์ในเครื่องได้ เราสั่งด้วยภาษาไทยเหมือนแชทปกติ · ชื่อเมนูอาจต่างจากภาพเล็กน้อยเพราะโปรแกรมอัปเดตบ่อย</div>
@@ -252,7 +253,7 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 <!-- STEP 1 -->
 <section class="slide" data-step="1" data-title="สมัคร Claude แผน Pro">
   <div class="sh"><div class="bn">1</div><div><div class="meta"><span class="tag">⏱ 5 นาที</span><span class="tag">จำเป็น</span></div><h2>สมัคร Claude แผน Pro</h2></div></div>
-  <div class="why"><b>ทำไม:</b> Claude Code ใช้ได้เฉพาะแผนที่เสียเงิน (แผน Free ใช้ไม่ได้)</div>
+  <div class="why"><b>ทำไม:</b> Claude Code ใช้ได้ตั้งแต่แพ็กเกจ Pro ขึ้นไป (แผน Free ใช้ไม่ได้)</div>
   <div class="sbody">
     <div class="sl">
       <ol class="acts">
@@ -362,8 +363,29 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 </section>
 
 <!-- STEP 6 -->
-<section class="slide" data-step="6" data-title="เตรียมเพจและบัญชีโฆษณา Meta">
-  <div class="sh"><div class="bn">6</div><div><div class="meta"><span class="tag">⏱ 20 นาที</span><span class="tag">จำเป็น</span></div><h2>เตรียมเพจ บัญชีโฆษณา และ Business Suite</h2></div></div>
+<section class="slide" data-step="6" data-title="ติดตั้ง Claude in Chrome">
+  <div class="sh"><div class="bn">6</div><div><div class="meta"><span class="tag">⏱ 10 นาที</span><span class="tag">จำเป็น</span></div><h2>ติดตั้ง Claude in Chrome</h2></div></div>
+  <div class="why"><b>ทำไม:</b> ในคลาส Claude จะตั้งเวลาโพสต์และขึ้นแอดใน Meta ให้เราเลย ต้องมีส่วนเสริมนี้ Claude ถึงจะกดในเว็บได้</div>
+  <div class="sbody" style="grid-template-columns:1180px 1fr">
+    <div class="sl">
+      <ol class="acts">
+        <li data-n="1">ใน <b>Google Chrome</b> เข้า Chrome Web Store ค้นหา <b>Claude</b> (Anthropic) กด <span class="k">Add to Chrome</span></li>
+        <li data-n="2">ล็อกอิน<b>บัญชี Claude เดียวกับในโปรแกรม</b> กดอนุญาต แล้วปักหมุดไว้ (ไอคอนจิ๊กซอว์ → หมุด)</li>
+        <li data-n="3">ใน Chrome ตัวนี้ ล็อกอิน <b>Facebook</b> ไว้ให้เปิด business.facebook.com ได้</li>
+        <li data-n="4">ทดสอบ: ในแท็บ Code วาง <b>"เปิด Chrome ไปที่ lumisadvisory.co.th แล้วบอกหัวข้อแรกของหน้า"</b></li>
+      </ol>
+      <div class="done">✅ <b>ผ่านแล้ว:</b> Chrome เปิดแท็บใหม่เอง แล้ว Claude ตอบหัวข้อของหน้าได้</div>
+      <div class="tip">💡 ขึ้น <b>not connected</b>: เช็กว่าล็อกอินบัญชีเดียวกัน และเปิด Claude in Chrome ใน Settings → Connectors ของโปรแกรม Claude · ยังไม่มี Chrome โหลดที่ google.com/chrome</div>
+    </div>
+    <div class="sl" style="justify-content:center">
+      <div class="card orl ctr" style="padding:30px"><div style="font-size:70px">🌐</div><h3>Claude กดให้</h3><p>ตั้งเวลาโพสต์ · ขึ้นแอด<br>หลังคุณสั่ง</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 7 -->
+<section class="slide" data-step="7" data-title="เตรียมเพจและบัญชีโฆษณา Meta">
+  <div class="sh"><div class="bn">7</div><div><div class="meta"><span class="tag">⏱ 20 นาที</span><span class="tag">จำเป็น</span></div><h2>เตรียมเพจ บัญชีโฆษณา และ Business Suite</h2></div></div>
   <div class="why"><b>ทำไม:</b> วันเรียนเราจะตั้งเวลาโพสต์และตั้งแคมเปญแอดจริง ถ้าบัญชีพร้อม จะไม่เสียเวลาในห้อง</div>
   <div class="sbody" style="grid-template-columns:1080px 1fr">
     <div class="sl" style="gap:14px">
@@ -382,9 +404,9 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
   </div>
 </section>
 
-<!-- STEP 7 -->
-<section class="slide" data-step="7" data-title="บัญชีโฆษณา TikTok">
-  <div class="sh"><div class="bn">7</div><div><div class="meta"><span class="tag">⏱ 10 นาที</span><span class="tag gy">แนะนำ</span></div><h2>บัญชีโฆษณา TikTok (ถ้าจะยิงใน TikTok)</h2></div></div>
+<!-- STEP 8 -->
+<section class="slide" data-step="8" data-title="บัญชีโฆษณา TikTok">
+  <div class="sh"><div class="bn">8</div><div><div class="meta"><span class="tag">⏱ 10 นาที</span><span class="tag gy">แนะนำ</span></div><h2>บัญชีโฆษณา TikTok (ถ้าจะยิงใน TikTok)</h2></div></div>
   <div class="why"><b>ทำไม:</b> ในคลาสมีช่วง TikTok ให้ Claude เขียนสคริปต์คลิปสั้น 3 แบบ และอ่านไฟล์ผลแอด TikTok · ไม่มีบัญชีก็เรียนช่วงนี้ได้</div>
   <div class="sbody" style="grid-template-columns:1000px 1fr">
     <div class="sl">
@@ -401,9 +423,9 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
   </div>
 </section>
 
-<!-- STEP 8 -->
-<section class="slide" data-step="8" data-title="เตรียมข้อมูลธุรกิจ">
-  <div class="sh"><div class="bn">8</div><div><div class="meta"><span class="tag">⏱ 15 นาที</span><span class="tag">จำเป็น</span></div><h2>เตรียมข้อมูลธุรกิจใส่โฟลเดอร์ คลาสการตลาด</h2></div></div>
+<!-- STEP 9 -->
+<section class="slide" data-step="9" data-title="เตรียมข้อมูลธุรกิจ">
+  <div class="sh"><div class="bn">9</div><div><div class="meta"><span class="tag">⏱ 15 นาที</span><span class="tag">จำเป็น</span></div><h2>เตรียมข้อมูลธุรกิจใส่โฟลเดอร์ คลาสการตลาด</h2></div></div>
   <div class="why"><b>ทำไม:</b> ในคลาสเราทำแคมเปญของธุรกิจคุณเอง ข้อมูลยิ่งพร้อม Claude ยิ่งวางแผนได้ตรง</div>
   <div class="grid4 mt1" style="gap:22px">
     <div class="card orl"><span class="num">1</span><h3 class="mt1" style="font-size:29px">โลโก้</h3><p style="font-size:23px">ไฟล์ PNG พื้นใส (ถ้ามี) ใช้แปะบนรูปแอด</p></div>
@@ -439,7 +461,7 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 
 <div id="progress"></div><div id="counter"></div>
 <div id="rail">
-  <button data-k="Home" title="ไปหน้า 8 ขั้น"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>8 ขั้น</button>
+  <button data-k="Home" title="ไปหน้า 9 ขั้น"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>9 ขั้น</button>
   <button data-k="ArrowLeft" title="ย้อนกลับ (←)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
   <button class="nx" data-k="ArrowRight" title="ถัดไป (→)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button data-k="f" title="เต็มจอ (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -449,7 +471,7 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
 <div id="help"><div class="box"><h4>วิธีใช้สไลด์</h4>
   <div><kbd>→</kbd><kbd>Space</kbd>หน้าถัดไป</div>
   <div><kbd>←</kbd>ย้อนกลับ</div>
-  <div><kbd>H</kbd>ไปหน้า 8 ขั้น</div>
+  <div><kbd>H</kbd>ไปหน้า 9 ขั้น</div>
   <div><kbd>F</kbd>เต็มจอ</div>
   <div><kbd>คลิกภาพ</kbd>ขยายภาพหน้าจอ</div>
   <div style="color:#64748B;font-size:16px;margin-top:8px">บนมือถือ/แท็บเล็ต ปัดซ้าย-ขวาเพื่อเปลี่ยนหน้า</div>
@@ -462,13 +484,13 @@ body.printing #rail,body.printing #progress,body.printing #counter,body.printing
   const N=slides.length; let cur=0;
   const STEPS=[
     ['สมัคร Claude แผน Pro','5 นาที',1],['ติดตั้ง Claude Desktop','5 นาที',1],['เปิดแท็บ Code + เลือกโฟลเดอร์','10 นาที',1],
-    ['ทดสอบ Claude Code','5 นาที',1],['สมัคร ChatGPT','5 นาที',1],['เพจ + บัญชีโฆษณา Meta','20 นาที',1],
+    ['ทดสอบ Claude Code','5 นาที',1],['สมัคร ChatGPT','5 นาที',1],['ติดตั้ง Claude in Chrome','10 นาที',1],['เพจ + บัญชีโฆษณา Meta','20 นาที',1],
     ['บัญชีโฆษณา TikTok','10 นาที',0],['เตรียมข้อมูลธุรกิจ','15 นาที',1]];
   const CHECK=[
     ['บัญชี Claude','เป็นแผน Pro ขึ้นไป',1],['แท็บ Code','เปิดได้ และเลือกโฟลเดอร์ คลาสการตลาด แล้ว',3],
-    ['ทดสอบผ่าน','มีไฟล์ ทดสอบ.md ในโฟลเดอร์',4],['ChatGPT','ล็อกอินได้ และทำรูปได้',5],
-    ['เพจ Facebook','เป็นแอดมิน (เชื่อม IG แล้วถ้าใช้)',6],['บัญชีโฆษณา Meta','สกุลเงินบาท มีบัตรผูกไว้',6],
-    ['รูป + โลโก้','อยู่ในโฟลเดอร์ คลาสการตลาด',8],['ข้อมูลสินค้า','สินค้า ราคา ลูกค้าหลัก เป้ายอดขาย',8]];
+    ['ทดสอบผ่าน','มีไฟล์ ทดสอบ.md ในโฟลเดอร์',4],['ChatGPT','ล็อกอินได้ และทำรูปได้',5],['Claude in Chrome','ติดตั้งแล้ว ทดสอบเปิดเว็บผ่าน',6],
+    ['เพจ Facebook','เป็นแอดมิน (เชื่อม IG แล้วถ้าใช้)',7],['บัญชีโฆษณา Meta','สกุลเงินบาท มีบัตรผูกไว้',7],
+    ['รูป + โลโก้','อยู่ในโฟลเดอร์ คลาสการตลาด',9],['ข้อมูลสินค้า','สินค้า ราคา ลูกค้าหลัก เป้ายอดขาย',9]];
   const KEY='ccom-setup-check';
   let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const firstOfStep=s=>slides.findIndex(x=>x.dataset.step==String(s));
